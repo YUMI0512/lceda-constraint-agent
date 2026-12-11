@@ -1,0 +1,7 @@
+# 保留 EDA 工程和复测原始记录的字节，避免检出时转换换行符
+*.eprj3 -text
+*.epcb2 -text
+*.epan2 -text
+*.esch2 -text
+*.ecfg -text
+outputs/level2-config-verification/** -text
