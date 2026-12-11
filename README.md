@@ -60,3 +60,49 @@ try {
 | `rules[].hint`、`tutor` | 提示优先级和三层诊断模板，模板可插入实测证据。 |
 
 使用已有检查类型和已有 EDA 工程时，新增一道题只需在 `outputs/pcb-layout-level2-web/levels/` 新增一份 JSON 配置。登记唯一的工程名和图页，填写核对项、规则分值及提示模板，然后用原 CLI 命令打开对应工程验证。评分脚本下次运行时会自动加载配置。
+
+## 禁布区检查器
+
+[验证配置](outputs/pcb-layout-level2-web/levels/keepout-demo.json) 和 [四份可编辑验证工程](outputs/keepout-fixtures/) 用来验证 `region_exclusion` 检查器。检查一条规则时，给出命中保留区的器件或走线及其定位坐标。
+
+| 字段 | 用途 |
+| --- | --- |
+| `target` | 区域标识，用于证据和三级提示。 |
+| `parameters.canvasRectMil`、`authoredOriginMil` | 题面画布矩形与编题时的原点偏移。两者相加得到固定数据矩形。 |
+| `parameters.primitiveTypes`、`copperLayers` | 图元白名单支持 `Component`、`Line` 和 `Via`。`Line` 还必须在指定铜层。 |
+| `parameters.toleranceMil` | 矩形向四边扩张的距离。铜边相切或图元压边算违规。 |
+| `points`、`evidence`、`hint` | 规则分值、区域与图元证据字段、三级提示关联。 |
+| `pcb.requireActive` | 要求当前标签页是目标 PCB。切到原理图后返回待复检。 |
+
+验证工程的题面范围是画布 X 300–450、Y 120–200 mil。原点偏移为 `(200, 150)` mil，所以 API 查询的数据矩形是 X 500–650、Y 270–350 mil，查询时再向外加 1 mil。证据同时给出数据坐标和按当前画布原点换算的定位坐标。见[本机接口探测](docs/api-probe.md)。
+
+从仓库根目录运行安装脚本，然后在 PowerShell 中打开一份验证板并激活 PCB 标签页。
+
+```powershell
+$eda = 'D:\lceda-pro\lceda-pro.exe'
+$name = 'keepout-demo-trace'
+$path = (Resolve-Path "./outputs/keepout-fixtures/$name/$name.eprj3").Path
+$opened = & $eda open --path $path --headless true | Out-String | ConvertFrom-Json
+if (-not $opened.ok) { throw $opened.error.message }
+$session = $opened.value.sessionId
+$activate = @'
+let pcb;
+for (let attempt = 0; !pcb && attempt < 30; attempt++) {
+    const project = await eda.dmt_Project.getCurrentProjectInfo();
+    pcb = project?.data?.find(item => item.pcb)?.pcb;
+    if (!pcb) await new Promise(resolve => eda.sys_Timer.setTimeoutTimer('keepout-doc-' + attempt, 400, resolve));
+}
+const tab = pcb && await eda.dmt_EditorControl.openDocument(pcb.uuid);
+if (!tab || !(await eda.dmt_EditorControl.waitForDocumentReady(tab))) throw new Error('PCB 未就绪，请重试');
+return await eda.dmt_EditorControl.activateDocument(tab);
+'@
+& $eda invoke --session $session --code $activate | Out-String
+$grader = (Resolve-Path './outputs/grade-level2.js').Path
+& $eda invoke --session $session --code-file $grader --timeout 45000 | Out-String
+python -X utf8 ./outputs/level2-tutor.py --eda $eda --session $session --level 3 --json
+& $eda session close --session $session | Out-String
+```
+
+正确板应通过。器件板会给出 R1 位号和锚点，走线板会给出走线 ID 和端点，边界板应稳定报告压边。修正请使用可编辑的测试副本，在同一 EDA 会话保存并复检。模型回复不符合结构或已配置的逐字模板时，助教会返回按当前证据填写的模板，CLI 记录「本次提示由模板兜底」。见[原始返回与逐字段对照](docs/keepout-evidence/)。
+
+可用 `python -B -X utf8 tests/test_keepout_tutor.py` 重跑模型回复兜底和模板插值测试。这个测试使用模拟模型回复和已保存的第 2 关分项证据。

@@ -1,0 +1,37 @@
+{
+  "project": "keepout-demo-trace",
+  "status": "passed",
+  "score": 100,
+  "maximum": 100,
+  "focus": {
+    "kind": "passed",
+    "checksPassed": 1,
+    "total": 100
+  },
+  "provider": "Codex CLI",
+  "model": "gpt-6.2-sol",
+  "modelUsage": {
+    "input_tokens": 17012,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 59,
+    "reasoning_output_tokens": 0
+  },
+  "hints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "禁布区检查已通过。"
+    },
+    {
+      "level": 2,
+      "label": "为什么",
+      "text": "当前工程中的受检图元均避开禁布区和容差带。"
+    },
+    {
+      "level": 3,
+      "label": "怎么改",
+      "text": "可以提交本次验证。"
+    }
+  ]
+}

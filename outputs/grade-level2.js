@@ -2,21 +2,33 @@
 const levelsDirectory = "C:/Users/Zhangyumi/Documents/Codex/2026-12-10/https-mp-weixin-qq-com-s/outputs/pcb-layout-level2-web/levels"; // installed levels directory
 
 async function loadLevel(projectName) {
-    if (!levelsDirectory) throw new Error('请先运行 python -B install-levels.py。');
-    const entries = await eda.sys_FileSystem.listFilesOfFileSystem(levelsDirectory);
+    const repair = '请在仓库根目录运行 python -B ./outputs/pcb-layout-level2-web/install-levels.py，再重试。';
+    if (!levelsDirectory) throw new Error(`尚未绑定关卡配置目录。${repair}`);
+    let entries;
+    try {
+        entries = await eda.sys_FileSystem.listFilesOfFileSystem(levelsDirectory);
+    } catch (error) {
+        throw new Error(`无法读取关卡配置目录：${error.message || String(error)}。${repair}`);
+    }
+    if (!Array.isArray(entries)) throw new Error(`无法读取关卡配置目录。${repair}`);
     const levels = [];
     for (const entry of entries) {
         const name = entry.fileName ?? entry.name;
         if (entry.isDirectory || !name?.endsWith('.json')) continue;
-        const file = await eda.sys_FileSystem.readFileFromFileSystem(entry.fullPath);
-        if (!file) throw new Error(`无法读取关卡配置 ${name}。`);
-        levels.push(JSON.parse(await file.text()));
+        let text;
+        try {
+            const file = await eda.sys_FileSystem.readFileFromFileSystem(entry.fullPath);
+            text = await file.text();
+        } catch (error) {
+            throw new Error(`无法读取关卡配置 ${name}：${error.message || String(error)}。${repair}`);
+        }
+        levels.push(JSON.parse(text));
     }
     const matches = levels.filter(level => level.projects.some(item => item.name === projectName) ||
         (projectName && level.copyNamePattern && new RegExp(level.copyNamePattern).test(projectName)));
     if (matches.length > 1) throw new Error('工程匹配了多份关卡配置。');
     const level = matches[0] ?? levels.find(item => item.default);
-    if (!level) throw new Error('找不到适用的关卡配置。');
+    if (!level) throw new Error(`找不到适用的关卡配置，请确认 levels/ 下有 JSON 文件。${repair}`);
     return level;
 }
 
@@ -81,11 +93,79 @@ function drcCheck(rule, {groups}) {
     return {passed, groups: checked};
 }
 
+function shiftRegion(rect, dx, dy) {
+    return {
+        minX: rect.minX + dx, maxX: rect.maxX + dx,
+        minY: rect.minY + dy, maxY: rect.maxY + dy,
+    };
+}
+
+async function exclusionCheck(rule, {byRef}) {
+    const {canvasRectMil, authoredOriginMil, primitiveTypes, copperLayers, toleranceMil} = rule.parameters;
+    const {minX, maxX, minY, maxY} = canvasRectMil;
+    const {x, y} = authoredOriginMil;
+    const isCopperLayer = layer => Number.isInteger(layer) &&
+        (layer === 1 || layer === 2 || (layer >= 15 && layer <= 46));
+    if (![minX, maxX, minY, maxY, x, y, toleranceMil].every(Number.isFinite) ||
+        minX >= maxX || minY >= maxY || toleranceMil < 0 ||
+        !Array.isArray(primitiveTypes) || !primitiveTypes.length ||
+        primitiveTypes.some(type => !['Component', 'Line', 'Via'].includes(type)) ||
+        (primitiveTypes.includes('Line') &&
+            (!Array.isArray(copperLayers) || !copperLayers.length || !copperLayers.every(isCopperLayer)))) {
+        throw new Error(`禁布区配置无效：${rule.target}`);
+    }
+    const dataMil = shiftRegion(canvasRectMil, x, y);
+    try {
+        const document = eda.pcb_Document;
+        const {offsetX, offsetY} = await document.getCanvasOrigin();
+        if (![offsetX, offsetY].every(Number.isFinite)) throw new Error('未读取到画布原点。');
+        const region = {id: rule.target, dataMil, canvasMil: shiftRegion(dataMil, -offsetX, -offsetY), toleranceMil};
+        const items = await document.getPrimitivesInRegion(
+            dataMil.minX - toleranceMil, dataMil.maxX + toleranceMil,
+            dataMil.maxY + toleranceMil, dataMil.minY - toleranceMil, false,
+        );
+        const violations = [];
+        const point = (x, y) => {
+            if (![x, y].every(Number.isFinite)) throw new Error('图元坐标不完整。');
+            return {dataMil: {x, y}, canvasMil: {x: x - offsetX, y: y - offsetY}};
+        };
+        for (const item of items) {
+            const primitiveType = item.getState_PrimitiveType();
+            if (!primitiveTypes.includes(primitiveType)) continue;
+            const primitiveId = item.getState_PrimitiveId();
+            if (!primitiveId) throw new Error('图元 ID 不完整。');
+            if (primitiveType === 'Line') {
+                const layer = item.getState_Layer();
+                if (!copperLayers.includes(layer)) continue;
+                violations.push({primitiveType, primitiveId, regionId: rule.target, layer,
+                    net: item.getState_Net(), lineWidthMil: item.getState_LineWidth(),
+                    start: point(item.getState_StartX(), item.getState_StartY()),
+                    end: point(item.getState_EndX(), item.getState_EndY())});
+            } else if (primitiveType === 'Component') {
+                const reference = item.getState_Designator();
+                // The region wrapper reports component anchors at 1/10 scale in EDA 4.1.128.
+                const part = byRef.get(reference);
+                if (part?.getState_PrimitiveId() !== primitiveId) throw new Error('禁布区器件与 PCB 清单不一致。');
+                violations.push({primitiveType, primitiveId, regionId: rule.target,
+                    reference, position: point(part.getState_X(), part.getState_Y())});
+            } else {
+                violations.push({primitiveType, primitiveId, regionId: rule.target,
+                    position: point(item.getState_X(), item.getState_Y())});
+            }
+        }
+        violations.sort((left, right) => left.primitiveId.localeCompare(right.primitiveId));
+        return {passed: violations.length === 0, region, violations};
+    } catch (error) {
+        return {pending: 'regionIncomplete', values: {detail: error.message || String(error)}};
+    }
+}
+
 const checkers = {
     component_region: regionCheck,
     component_orientation: orientationCheck,
     network_connectivity: networkCheck,
     drc_categories_clear: drcCheck,
+    region_exclusion: exclusionCheck,
 };
 
 let project = await eda.dmt_Project.getCurrentProjectInfo();
@@ -110,6 +190,9 @@ const pending = (key, values = {}) => ({
     reason: level.pending[key].replace(/\{(\w+)\}/g, (_match, name) => values[name]),
 });
 if (boards.length !== level.pcb.count || pcb?.name !== level.pcb.name) return pending('wrongPcb');
+if (level.pcb.requireActive && (await eda.dmt_SelectControl.getCurrentDocumentInfo())?.uuid !== pcb.uuid) {
+    return pending('wrongPcb');
+}
 
 const tab = await eda.dmt_EditorControl.openDocument(pcb.uuid);
 if (!tab || !(await eda.dmt_EditorControl.waitForDocumentReady(tab))) return pending('pcbNotReady');
@@ -165,21 +248,24 @@ if (!edaChecks.drcStates.includes(drc?.state) || drc.failedItems !== 0 ||
 }
 if (groups.get(edaChecks.netlistGroup) !== 0) return pending('netlistChanged');
 
-const ratlines = await eda.pcb_Document.getRatlines();
-const configuredNets = rules.filter(rule => rule.type === 'network_connectivity')
-    .flatMap(rule => rule.target.map(item => item.net));
-if (!Array.isArray(ratlines?.items) || ratlines.hasMore ||
-    (Number.isInteger(ratlines.total) && ratlines.total !== ratlines.items.length) ||
-    ratlines.items.some(line => !configuredNets.includes(line.net)) ||
-    Boolean(ratlines.items.length) !== Boolean(groups.get(edaChecks.connectionGroup))) {
-    return pending('ratlinesIncomplete');
+let ratlines;
+const networkRules = rules.filter(rule => rule.type === 'network_connectivity');
+if (networkRules.length) {
+    ratlines = await eda.pcb_Document.getRatlines();
+    const configuredNets = networkRules.flatMap(rule => rule.target.map(item => item.net));
+    if (!Array.isArray(ratlines?.items) || ratlines.hasMore ||
+        (Number.isInteger(ratlines.total) && ratlines.total !== ratlines.items.length) ||
+        ratlines.items.some(line => !configuredNets.includes(line.net)) ||
+        Boolean(ratlines.items.length) !== Boolean(groups.get(edaChecks.connectionGroup))) {
+        return pending('ratlinesIncomplete');
+    }
 }
 
 const checks = [];
 const openNetworks = [];
 for (const rule of rules) {
     if (!Object.hasOwn(checkers, rule.type)) throw new Error(`不支持的评分规则类型：${rule.type}`);
-    const result = checkers[rule.type](rule, {byRef, ratlines, padReferences, groups});
+    const result = await checkers[rule.type](rule, {byRef, ratlines, padReferences, groups});
     if (result.pending) return pending(result.pending, result.values);
     const evidence = Object.fromEntries(rule.evidence.map(name => [name, result[name]]));
     checks.push({

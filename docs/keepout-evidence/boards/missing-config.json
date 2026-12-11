@@ -1,0 +1,2 @@
+
+{"ok":false,"error":{"code":"EXECUTION_ERROR","message":"无法读取关卡配置目录。请在仓库根目录运行 python -B ./outputs/pcb-layout-level2-web/install-levels.py，再重试。","cause":{"name":"Error"}}}

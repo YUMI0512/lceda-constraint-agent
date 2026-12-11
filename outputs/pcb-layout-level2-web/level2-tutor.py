@@ -14,6 +14,7 @@ if not LEVELS_DIR.is_dir():
 LOCAL_EDA = Path(r'D:\lceda-pro\lceda-pro.exe')
 DEFAULT_MODEL = 'gpt-6.2-sol'
 HINT_LABELS = {'look': '看哪里', 'why': '为什么', 'how': '怎么改'}
+FALLBACK_NOTE = '本次提示由模板兜底'
 HINT_SCHEMA = {
     'type': 'object',
     'properties': {name: {'type': 'string'} for name in HINT_LABELS},
@@ -98,6 +99,12 @@ def focus_for(score, level_config):
         network = next(item for item in row['networks'] if not item['connected'])
         return {'kind': kind, 'network': network['net'], 'expectedPads': network['endpoints'],
                 'ratlines': [{'from': line['from'], 'to': line['to']} for line in network['openConnections']]}
+    if kind == 'region_exclusion':
+        item = row['violations'][0]
+        points = [item[key]['canvasMil'] for key in ('position', 'start', 'end') if key in item]
+        coordinates = ' → '.join(f"({point['x']:g}, {point['y']:g})" for point in points)
+        return {'kind': kind, 'reference': item.get('reference', item['primitiveId']),
+                'primitiveType': item['primitiveType'], 'coordinates': coordinates, 'region': row['region']}
     raise RuntimeError(f'不支持的助教提示类型：{kind}')
 
 
@@ -114,10 +121,6 @@ def validate_hints(hints, focus, exact_templates):
         pad not in hints['how'] for pad in focus['expectedPads']
     )):
         raise RuntimeError('模型提示没有对应飞线网络和两个焊盘。')
-    if focus['kind'] == 'passed' and any(
-        token in ''.join(hints.values()) for token in ('旋转 J1', '旋转J1', '重新布线', '补接', '未接通')
-    ):
-        raise RuntimeError('模型为已通关工程生成了修板提示。')
     return hints
 
 
@@ -144,15 +147,18 @@ def generate_hints(codex, score, focus, model, level_config, display_level=3):
                    '--cd', folder, '--color', 'never', '--model', model,
                    '--output-schema', schema, '--output-last-message', answer, prompt]
         result = run(command, 150, input='')
+        usage = {}
         try:
-            hints = json.loads(answer.read_text(encoding='utf-8-sig'))
             events = [json.loads(line) for line in result.stdout.splitlines() if line.lstrip().startswith('{')]
-        except (OSError, json.JSONDecodeError) as error:
-            raise RuntimeError('无法读取模型的结构化回复。') from error
-        completed = next((event for event in reversed(events) if event.get('type') == 'turn.completed'), None)
-        if not completed or not any(event.get('item', {}).get('type') == 'agent_message' for event in events):
-            raise RuntimeError('Codex CLI 没有返回完成的模型回复。')
-        return validate_hints(hints, focus, rendered if verbatim else None), completed.get('usage', {})
+            completed = next((event for event in reversed(events) if event.get('type') == 'turn.completed'), None)
+            if not completed or not any(event.get('item', {}).get('type') == 'agent_message' for event in events):
+                raise RuntimeError('Codex CLI 没有返回完成的模型回复。')
+            if isinstance(completed.get('usage'), dict):
+                usage = completed['usage']
+            hints = json.loads(answer.read_text(encoding='utf-8-sig'))
+            return validate_hints(hints, focus, rendered if verbatim else None), usage
+        except (OSError, ValueError, AttributeError, RuntimeError):
+            return rendered, {**usage, 'hintNote': FALLBACK_NOTE}
 
 
 
@@ -164,9 +170,11 @@ def tutor(eda, session, grade_script, codex, model, level):
     level_config = level_for(score)
     focus = focus_for(score, level_config)
     hints, usage = generate_hints(codex, score, focus, model, level_config, level)
+    hint_note = usage.pop('hintNote', None)
     layers = [{'level': number, 'label': title, 'text': hints[key]}
               for number, (key, title) in enumerate(HINT_LABELS.items(), start=1) if number <= level]
-    return {**summary, 'focus': focus, 'provider': 'Codex CLI', 'model': model, 'modelUsage': usage, 'hints': layers}
+    return {**summary, 'focus': focus, 'provider': 'Codex CLI', 'model': model, 'modelUsage': usage, 'hints': layers,
+            **({'hintNote': hint_note} if hint_note else {})}
 
 
 def main():
@@ -204,6 +212,8 @@ def main():
         print(f"{result['project']}  {result['score']}/{result['maximum']}")
         for hint in result['hints']:
             print(f"{hint['level']}. {hint['label']} · {hint['text']}")
+        if 'hintNote' in result:
+            print(result['hintNote'])
 
 
 if __name__ == '__main__':

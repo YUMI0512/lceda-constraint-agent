@@ -1,0 +1,54 @@
+{
+  "project": "keepout-demo-component",
+  "status": "failed",
+  "score": 0,
+  "maximum": 100,
+  "focus": {
+    "kind": "region_exclusion",
+    "reference": "R1",
+    "primitiveType": "Component",
+    "coordinates": "(370, 155)",
+    "region": {
+      "id": "KEEP_OUT_A",
+      "dataMil": {
+        "minX": 500,
+        "maxX": 650,
+        "minY": 270,
+        "maxY": 350
+      },
+      "canvasMil": {
+        "minX": 300,
+        "maxX": 450,
+        "minY": 120,
+        "maxY": 200
+      },
+      "toleranceMil": 1
+    }
+  },
+  "provider": "Codex CLI",
+  "model": "gpt-6.2-sol",
+  "modelUsage": {
+    "input_tokens": 18351,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 113,
+    "reasoning_output_tokens": 0
+  },
+  "hints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "在 PCB 上查看 Component R1，画布定位坐标为 (370, 155) mil。"
+    },
+    {
+      "level": 2,
+      "label": "为什么",
+      "text": "它触及禁布区 KEEP_OUT_A。当前画布上，区域的 X 为 300 至 450 mil，Y 为 120 至 200 mil，另向外留 1 mil。"
+    },
+    {
+      "level": 3,
+      "label": "怎么改",
+      "text": "让 R1 完全避开禁布区和容差带，保存后重新检查。"
+    }
+  ]
+}

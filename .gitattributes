@@ -5,3 +5,4 @@
 *.esch2 -text
 *.ecfg -text
 outputs/level2-config-verification/** -text
+docs/keepout-evidence/** -text

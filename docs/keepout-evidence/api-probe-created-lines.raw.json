@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"crossing":{"type":"Line","id":"e75411b67e07635e","layer":1,"startX":420,"startY":300,"endX":700,"endY":300,"width":10},"edge":{"type":"Line","id":"544c4f9cdf0948a4","layer":1,"startX":420,"startY":350,"endX":700,"endY":350,"width":10},"copperTouch":{"type":"Line","id":"eef6fb2ac6cd27f7","layer":1,"startX":420,"startY":355,"endX":700,"endY":355,"width":10},"copperClear":{"type":"Line","id":"9c3f8617e921e93f","layer":1,"startX":420,"startY":355.2,"endX":700,"endY":355.2,"width":10}},"logs":[],"durationMs":9273}

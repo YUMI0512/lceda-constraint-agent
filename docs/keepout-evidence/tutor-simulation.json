@@ -1,0 +1,123 @@
+{
+  "simulatedModel": true,
+  "sourceGrade": "level2/before",
+  "invalidModelReply": {
+    "look": "缺少第二层和第三层的模拟回复。"
+  },
+  "offTemplateReply": {
+    "look": "检查任意接口。",
+    "why": "方向有误。",
+    "how": "重新检查。"
+  },
+  "fallback": {
+    "project": "layout-level2-j1-reversed",
+    "status": "failed",
+    "score": 80,
+    "maximum": 100,
+    "focus": {
+      "kind": "orientation",
+      "reference": "J1",
+      "actualDegrees": 270,
+      "requiredDegrees": 90,
+      "requiredOpening": "朝板框左边"
+    },
+    "provider": "Codex CLI",
+    "model": "gpt-6.2-sol",
+    "modelUsage": {},
+    "hints": [
+      {
+        "level": 1,
+        "label": "看哪里",
+        "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+      },
+      {
+        "level": 2,
+        "label": "为什么",
+        "text": "最新检查显示 J1 当前为 270°，题目要求 90°、开口朝板框左边。插头从外壳左侧靠近 PCB，插口朝内或朝右都无法与外壳开孔对齐。"
+      },
+      {
+        "level": 3,
+        "label": "怎么改",
+        "text": "在 PCB 编辑器中选中 J1，将它旋转到 90°，确认开口朝向左侧板边。留意旋转后是否有飞线重新出现，如有就按飞线补齐布线，再运行关卡检查。"
+      }
+    ],
+    "hintNote": "本次提示由模板兜底"
+  },
+  "changedTemplateInputs": {
+    "orientation": {
+      "project": "layout-level2-j1-reversed",
+      "status": "failed",
+      "score": 80,
+      "maximum": 100,
+      "focus": {
+        "kind": "orientation",
+        "reference": "P8",
+        "actualDegrees": 135,
+        "requiredDegrees": 45,
+        "requiredOpening": "朝板框左边"
+      },
+      "provider": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "modelUsage": {},
+      "hints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 P8，看看它的插口朝向哪一侧。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "最新检查显示 P8 当前为 135°，题目要求 45°、开口朝板框左边。插头从外壳左侧靠近 PCB，插口朝内或朝右都无法与外壳开孔对齐。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "在 PCB 编辑器中选中 P8，将它旋转到 45°，确认开口朝向左侧板边。留意旋转后是否有飞线重新出现，如有就按飞线补齐布线，再运行关卡检查。"
+        }
+      ]
+    },
+    "network": {
+      "project": "layout-level2-missing-led-a",
+      "status": "failed",
+      "score": 90,
+      "maximum": 100,
+      "focus": {
+        "kind": "network",
+        "network": "SENSE",
+        "expectedPads": [
+          "U4.3",
+          "P8.2"
+        ],
+        "ratlines": [
+          {
+            "from": "U4.3",
+            "to": "P8.2"
+          }
+        ]
+      },
+      "provider": "Codex CLI",
+      "model": "gpt-6.2-sol",
+      "modelUsage": {},
+      "hints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上查看 SENSE 网络，找到 U4.3 和 P8.2 之间的飞线。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "检查仍显示这条飞线，说明 SENSE 还未实现题目要求的两焊盘铜线连接。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "用布线工具沿 SENSE 的飞线从 U4.3 布线到 P8.2，确保走线接到两个焊盘。重新运行关卡检查，确认这条飞线消失且 SENSE 项通过。"
+        }
+      ]
+    }
+  },
+  "temporaryConfigRemoved": true,
+  "modelRunnerRestored": true
+}

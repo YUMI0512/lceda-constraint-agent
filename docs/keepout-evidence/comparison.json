@@ -1,0 +1,366 @@
+{
+  "level2ComparisonScope": "Complete grade value and full tutor responses excluding modelUsage.",
+  "level2": {
+    "correct.grade.json": {
+      "totalBefore": 100,
+      "totalAfter": 100,
+      "differingFields": []
+    },
+    "j1-reversed.grade.json": {
+      "totalBefore": 80,
+      "totalAfter": 80,
+      "differingFields": []
+    },
+    "j1-reversed.tutor-1.json": {
+      "hintsBefore": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+        }
+      ],
+      "hintsAfter": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+        }
+      ],
+      "differingFields": []
+    },
+    "j1-reversed.tutor-3.json": {
+      "hintsBefore": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "最新检查显示 J1 当前为 270°，题目要求 90°、开口朝板框左边。插头从外壳左侧靠近 PCB，插口朝内或朝右都无法与外壳开孔对齐。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "在 PCB 编辑器中选中 J1，将它旋转到 90°，确认开口朝向左侧板边。留意旋转后是否有飞线重新出现，如有就按飞线补齐布线，再运行关卡检查。"
+        }
+      ],
+      "hintsAfter": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "最新检查显示 J1 当前为 270°，题目要求 90°、开口朝板框左边。插头从外壳左侧靠近 PCB，插口朝内或朝右都无法与外壳开孔对齐。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "在 PCB 编辑器中选中 J1，将它旋转到 90°，确认开口朝向左侧板边。留意旋转后是否有飞线重新出现，如有就按飞线补齐布线，再运行关卡检查。"
+        }
+      ],
+      "differingFields": []
+    },
+    "missing-led-a.grade.json": {
+      "totalBefore": 90,
+      "totalAfter": 90,
+      "differingFields": []
+    },
+    "missing-led-a.tutor-1.json": {
+      "hintsBefore": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 LED_A 网络，看看 R1.2 和 D1.1 之间的飞线。"
+        }
+      ],
+      "hintsAfter": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 LED_A 网络，看看 R1.2 和 D1.1 之间的飞线。"
+        }
+      ],
+      "differingFields": []
+    },
+    "missing-led-a.tutor-3.json": {
+      "hintsBefore": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上查看 LED_A 网络，找到 R1.2 和 D1.1 之间的飞线。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "检查仍显示这条飞线，说明 LED_A 还未实现题目要求的两焊盘铜线连接。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "用布线工具沿 LED_A 的飞线从 R1.2 布线到 D1.1，确保走线接到两个焊盘。重新运行关卡检查，确认这条飞线消失且 LED_A 项通过。"
+        }
+      ],
+      "hintsAfter": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上查看 LED_A 网络，找到 R1.2 和 D1.1 之间的飞线。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "检查仍显示这条飞线，说明 LED_A 还未实现题目要求的两焊盘铜线连接。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "用布线工具沿 LED_A 的飞线从 R1.2 布线到 D1.1，确保走线接到两个焊盘。重新运行关卡检查，确认这条飞线消失且 LED_A 项通过。"
+        }
+      ],
+      "differingFields": []
+    }
+  },
+  "keepout": {
+    "boundary-reopened.grade.json": {
+      "status": "failed",
+      "total": 0,
+      "violations": [
+        {
+          "primitiveType": "Line",
+          "primitiveId": "8dd2ae23af910e78",
+          "regionId": "KEEP_OUT_A",
+          "layer": 1,
+          "net": "",
+          "lineWidthMil": 10,
+          "start": {
+            "dataMil": {
+              "x": 480,
+              "y": 350
+            },
+            "canvasMil": {
+              "x": 280,
+              "y": 200
+            }
+          },
+          "end": {
+            "dataMil": {
+              "x": 675,
+              "y": 350
+            },
+            "canvasMil": {
+              "x": 475,
+              "y": 200
+            }
+          }
+        }
+      ]
+    },
+    "boundary.grade.json": {
+      "status": "failed",
+      "total": 0,
+      "violations": [
+        {
+          "primitiveType": "Line",
+          "primitiveId": "8dd2ae23af910e78",
+          "regionId": "KEEP_OUT_A",
+          "layer": 1,
+          "net": "",
+          "lineWidthMil": 10,
+          "start": {
+            "dataMil": {
+              "x": 480,
+              "y": 350
+            },
+            "canvasMil": {
+              "x": 280,
+              "y": 200
+            }
+          },
+          "end": {
+            "dataMil": {
+              "x": 675,
+              "y": 350
+            },
+            "canvasMil": {
+              "x": 475,
+              "y": 200
+            }
+          }
+        }
+      ]
+    },
+    "component.grade.json": {
+      "status": "failed",
+      "total": 0,
+      "violations": [
+        {
+          "primitiveType": "Component",
+          "primitiveId": "10723fe5cbdba46a",
+          "regionId": "KEEP_OUT_A",
+          "reference": "R1",
+          "position": {
+            "dataMil": {
+              "x": 570,
+              "y": 305
+            },
+            "canvasMil": {
+              "x": 370,
+              "y": 155
+            }
+          }
+        }
+      ]
+    },
+    "correct.grade.json": {
+      "status": "passed",
+      "total": 100,
+      "violations": []
+    },
+    "repair-after.grade.json": {
+      "status": "passed",
+      "total": 100,
+      "violations": []
+    },
+    "repair-before.grade.json": {
+      "status": "failed",
+      "total": 0,
+      "violations": [
+        {
+          "primitiveType": "Line",
+          "primitiveId": "1c166d6b4499f6f3",
+          "regionId": "KEEP_OUT_A",
+          "layer": 1,
+          "net": "",
+          "lineWidthMil": 10,
+          "start": {
+            "dataMil": {
+              "x": 480,
+              "y": 300
+            },
+            "canvasMil": {
+              "x": 280,
+              "y": 150
+            }
+          },
+          "end": {
+            "dataMil": {
+              "x": 675,
+              "y": 300
+            },
+            "canvasMil": {
+              "x": 475,
+              "y": 150
+            }
+          }
+        }
+      ]
+    },
+    "trace.grade.json": {
+      "status": "failed",
+      "total": 0,
+      "violations": [
+        {
+          "primitiveType": "Line",
+          "primitiveId": "1c166d6b4499f6f3",
+          "regionId": "KEEP_OUT_A",
+          "layer": 1,
+          "net": "",
+          "lineWidthMil": 10,
+          "start": {
+            "dataMil": {
+              "x": 480,
+              "y": 300
+            },
+            "canvasMil": {
+              "x": 280,
+              "y": 150
+            }
+          },
+          "end": {
+            "dataMil": {
+              "x": 675,
+              "y": 300
+            },
+            "canvasMil": {
+              "x": 475,
+              "y": 150
+            }
+          }
+        }
+      ]
+    },
+    "wrong-page.grade.json": {
+      "status": "pending",
+      "total": null,
+      "reason": "请切换到禁布区验证工程的 PCB1 图页后重新检查。"
+    }
+  },
+  "boundaryReopenDifferingFields": [],
+  "repair": {
+    "session": {
+      "sessionId": "407689c9-d4c9-4720-b1bf-d185b58078c4",
+      "sameEdaSession": true,
+      "savedPcbChanged": true,
+      "before": 0,
+      "after": 100
+    },
+    "beforeHints": [
+      {
+        "level": 1,
+        "label": "看哪里",
+        "text": "在 PCB 上查看 Line 1c166d6b4499f6f3，画布定位坐标为 (280, 150) → (475, 150) mil。"
+      },
+      {
+        "level": 2,
+        "label": "为什么",
+        "text": "它触及禁布区 KEEP_OUT_A。当前画布上，区域的 X 为 300 至 450 mil，Y 为 120 至 200 mil，另向外留 1 mil。"
+      },
+      {
+        "level": 3,
+        "label": "怎么改",
+        "text": "让 1c166d6b4499f6f3 完全避开禁布区和容差带，保存后重新检查。"
+      }
+    ],
+    "afterHints": [
+      {
+        "level": 1,
+        "label": "看哪里",
+        "text": "禁布区检查已通过。"
+      },
+      {
+        "level": 2,
+        "label": "为什么",
+        "text": "当前工程中的受检图元均避开禁布区和容差带。"
+      },
+      {
+        "level": 3,
+        "label": "怎么改",
+        "text": "可以提交本次验证。"
+      }
+    ]
+  },
+  "componentHints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "在 PCB 上查看 Component R1，画布定位坐标为 (370, 155) mil。"
+    },
+    {
+      "level": 2,
+      "label": "为什么",
+      "text": "它触及禁布区 KEEP_OUT_A。当前画布上，区域的 X 为 300 至 450 mil，Y 为 120 至 200 mil，另向外留 1 mil。"
+    },
+    {
+      "level": 3,
+      "label": "怎么改",
+      "text": "让 R1 完全避开禁布区和容差带，保存后重新检查。"
+    }
+  ],
+  "fallbackSimulation": "本次提示由模板兜底",
+  "missingConfigError": "无法读取关卡配置目录。请在仓库根目录运行 python -B ./outputs/pcb-layout-level2-web/install-levels.py，再重试。"
+}

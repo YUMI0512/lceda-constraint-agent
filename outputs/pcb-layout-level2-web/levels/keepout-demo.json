@@ -1,0 +1,77 @@
+{
+  "id": "keepout-demo",
+  "title": "禁布区检查器验证",
+  "maximum": 100,
+  "passing": "all_rules",
+  "projects": [
+    {"name": "keepout-demo-correct", "path": "../../keepout-fixtures/keepout-demo-correct/keepout-demo-correct.eprj3"},
+    {"name": "keepout-demo-component", "path": "../../keepout-fixtures/keepout-demo-component/keepout-demo-component.eprj3"},
+    {"name": "keepout-demo-trace", "path": "../../keepout-fixtures/keepout-demo-trace/keepout-demo-trace.eprj3"},
+    {"name": "keepout-demo-boundary", "path": "../../keepout-fixtures/keepout-demo-boundary/keepout-demo-boundary.eprj3"}
+  ],
+  "pcb": {"name": "PCB1", "count": 1, "requireActive": true},
+  "template": {
+    "outline": {"layer": 11, "source": [0, 0, "L", 0, 900, 1400, 900, 1400, 0, 0, 0]},
+    "drcProfile": {"name": "JLCPCB Capability(Two Layers Board)", "signature": "8dde077a"},
+    "components": {
+      "J1": {"part": "C157931", "footprint": "CONN-TH_S2B-XH-A-LF-SN", "pads": {"1": "VCC", "2": "GND"}},
+      "R1": {"part": "C17630", "footprint": "R0805", "pads": {"1": "VCC", "2": "LED_A"}},
+      "D1": {"part": "C2286", "footprint": "LED-SMD_L1.6-W0.8-R-RD", "pads": {"1": "LED_A", "2": "GND"}}
+    }
+  },
+  "pending": {
+    "wrongPcb": "请切换到禁布区验证工程的 PCB1 图页后重新检查。",
+    "pcbNotReady": "PCB 图页未就绪。",
+    "outlineChanged": "板框与验证工程不一致。",
+    "drcProfileChanged": "设计规则与验证工程不一致。",
+    "componentCountChanged": "验证工程须保留模板中的器件。",
+    "componentChanged": "{ref} 的器件或封装与模板不一致。",
+    "pinsChanged": "{ref} 的焊盘与模板不一致。",
+    "padNetChanged": "{ref}.{number} 的预设网络已改变。",
+    "drcInterrupted": "EDA 的 DRC 未完成，请重新检查。{detail}",
+    "drcIncomplete": "EDA 的 DRC 分类结果不完整，请重新检查。",
+    "netlistChanged": "原理图与 PCB 的网表不一致。",
+    "regionIncomplete": "EDA 的禁布区查询未完成，请重新检查。{detail}"
+  },
+  "edaChecks": {
+    "drcStates": ["passed", "failed"],
+    "netlistGroup": "Netlist Error",
+    "connectionGroup": "Connection Error"
+  },
+  "rules": [
+    {
+      "id": "reserved-area",
+      "label": "器件与铜线避开保留区",
+      "type": "region_exclusion",
+      "target": "KEEP_OUT_A",
+      "points": 100,
+      "evidence": ["region", "violations"],
+      "parameters": {
+        "canvasRectMil": {"minX": 300, "maxX": 450, "minY": 120, "maxY": 200},
+        "authoredOriginMil": {"x": 200, "y": 150},
+        "coordinateNote": "API 数据坐标等于题面画布坐标加 authoredOriginMil。定位证据用当前 EDA 原点换回画布坐标。",
+        "primitiveTypes": ["Component", "Line", "Via"],
+        "copperLayers": [1, 2],
+        "toleranceMil": 1
+      },
+      "hint": {"kind": "region_exclusion", "priority": 10}
+    }
+  ],
+  "tutor": {
+    "role": "你是嘉立创 EDA 禁布区检查器验证的中文助教。",
+    "templates": {
+      "region_exclusion": {
+        "verbatim": true,
+        "look": "在 PCB 上查看 {primitiveType} {reference}，画布定位坐标为 {coordinates} mil。",
+        "why": "它触及禁布区 {region[id]}。当前画布上，区域的 X 为 {region[canvasMil][minX]:g} 至 {region[canvasMil][maxX]:g} mil，Y 为 {region[canvasMil][minY]:g} 至 {region[canvasMil][maxY]:g} mil，另向外留 {region[toleranceMil]:g} mil。",
+        "how": "让 {reference} 完全避开禁布区和容差带，保存后重新检查。"
+      },
+      "passed": {
+        "verbatim": true,
+        "look": "禁布区检查已通过。",
+        "why": "当前工程中的受检图元均避开禁布区和容差带。",
+        "how": "可以提交本次验证。"
+      }
+    }
+  }
+}
