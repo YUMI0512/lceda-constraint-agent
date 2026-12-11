@@ -1,0 +1,130 @@
+{
+  "id": "level2",
+  "title": "第 2 关 · PCB 布局布线练习",
+  "maximum": 100,
+  "passing": "all_rules",
+  "default": true,
+  "projects": [
+    {"name": "layout-level2-correct", "path": "../../layout-level2-correct/layout-level2-correct.eprj3", "pcbUuid": "3c4597a9391c30d8"},
+    {"name": "layout-level2-j1-reversed", "path": "../../layout-level2-j1-reversed/layout-level2-j1-reversed.eprj3", "pcbUuid": "82571c818aa1df8d"},
+    {"name": "layout-level2-missing-led-a", "path": "../../layout-level2-missing-led-a/layout-level2-missing-led-a.eprj3", "pcbUuid": "3c4597a9391c30d8"}
+  ],
+  "copyNamePattern": "^level2-",
+  "pcb": {"name": "PCB1", "count": 1},
+  "template": {
+    "outline": {"layer": 11, "source": [0, 0, "L", 0, 900, 1400, 900, 1400, 0, 0, 0]},
+    "drcProfile": {"name": "JLCPCB Capability(Two Layers Board)", "signature": "8dde077a"},
+    "components": {
+      "J1": {"part": "C157931", "footprint": "CONN-TH_S2B-XH-A-LF-SN", "pads": {"1": "VCC", "2": "GND"}},
+      "R1": {"part": "C17630", "footprint": "R0805", "pads": {"1": "VCC", "2": "LED_A"}},
+      "D1": {"part": "C2286", "footprint": "LED-SMD_L1.6-W0.8-R-RD", "pads": {"1": "LED_A", "2": "GND"}}
+    }
+  },
+  "pending": {
+    "wrongPcb": "请打开第 2 关的单板练习工程。",
+    "pcbNotReady": "PCB 图页未就绪。",
+    "outlineChanged": "板框与第 2 关原始工程不一致。",
+    "drcProfileChanged": "设计规则与第 2 关原始工程不一致。",
+    "componentCountChanged": "练习板应保留 J1、R1、D1 三个器件。",
+    "componentChanged": "{ref} 的器件或封装和原题不一致。",
+    "pinsChanged": "{ref} 的焊盘和原题不一致。",
+    "padNetChanged": "{ref}.{number} 的预设网络已改变。",
+    "drcInterrupted": "EDA 的 DRC 未完成，请重新检查。{detail}",
+    "drcIncomplete": "EDA 的 DRC 分类结果不完整，请重新检查。",
+    "netlistChanged": "原理图与 PCB 的网表不一致。",
+    "ratlinesIncomplete": "飞线和连接性检查结果不一致，请重新检查。",
+    "missingRotation": "EDA 没有返回 {ref} 的旋转角度。"
+  },
+  "edaChecks": {
+    "drcStates": ["passed", "failed"],
+    "netlistGroup": "Netlist Error",
+    "connectionGroup": "Connection Error"
+  },
+  "rules": [
+    {
+      "id": "j1-position", "label": "J1 位于左侧指定区域", "type": "component_region",
+      "points": 15, "evidence": ["anchorMil", "requiredRegionMil"],
+      "target": "J1",
+      "parameters": {
+        "regionMil": {"minX": 300, "maxX": 400, "minY": 375, "maxY": 525},
+        "toleranceMil": 0
+      },
+      "hint": {"kind": "position", "priority": 20}
+    },
+    {
+      "id": "j1-orientation", "label": "J1 插口朝左侧板边", "type": "component_orientation",
+      "points": 20, "evidence": ["rotationRaw", "rotation", "expectedDegrees"],
+      "target": "J1",
+      "parameters": {
+        "degrees": 90, "toleranceDegrees": 0, "roundDigits": 6, "requiredOpening": "朝板框左边",
+        "normalizationNote": "对带符号的原始角度做模 360 运算，四舍五入到 6 位小数，再对 360 取模，结果在 [0°, 360°)。反向板重开后原始读数约为 −90°（实测 −90.00000000000001°），归一化为 270°。取绝对值会把它误认成正确的 +90°。"
+      },
+      "hint": {"kind": "orientation", "priority": 40}
+    },
+    {
+      "id": "d1-position", "label": "D1 位于右侧可视区", "type": "component_region",
+      "points": 15, "evidence": ["anchorMil", "requiredRegionMil"],
+      "target": "D1",
+      "parameters": {
+        "regionMil": {"minX": 1050, "maxX": 1200, "minY": 475, "maxY": 600},
+        "toleranceMil": 0
+      },
+      "hint": {"kind": "position", "priority": 30}
+    },
+    {
+      "id": "network-connectivity", "label": "指定网络布通", "type": "network_connectivity",
+      "points": 30, "evidence": ["networks"],
+      "target": [
+        {"net": "VCC", "endpoints": ["J1.1", "R1.1"], "points": 10},
+        {"net": "LED_A", "endpoints": ["R1.2", "D1.1"], "points": 10},
+        {"net": "GND", "endpoints": ["J1.2", "D1.2"], "points": 10}
+      ],
+      "parameters": {"scoring": "per_connected_network"},
+      "hint": {"kind": "network", "priority": 50}
+    },
+    {
+      "id": "drc", "label": "本关 DRC 短路、间距和线宽检查", "type": "drc_categories_clear",
+      "displayLabel": "短路、间距与线宽检查",
+      "points": 20, "evidence": ["groups"],
+      "target": ["Clearance Error", "Clearance Error in the same footprint", "Physical Error"],
+      "parameters": {"scoring": "all_or_nothing", "requiredCountPerCategory": 0},
+      "hint": {"kind": "drc", "priority": 10, "excludedErrorTypes": ["No Connection"], "maxViolations": 2}
+    }
+  ],
+  "tutor": {
+    "role": "你是嘉立创 EDA PCB 布局布线第 2 关的中文助教。",
+    "templates": {
+      "orientation": {
+        "verbatim": true,
+        "look": "在 PCB 上找到 {reference}，看看它的插口朝向哪一侧。",
+        "why": "最新检查显示 {reference} 当前为 {actualDegrees:g}°，题目要求 {requiredDegrees:g}°、开口{requiredOpening}。插头从外壳左侧靠近 PCB，插口朝内或朝右都无法与外壳开孔对齐。",
+        "how": "在 PCB 编辑器中选中 {reference}，将它旋转到 {requiredDegrees:g}°，确认开口朝向左侧板边。留意旋转后是否有飞线重新出现，如有就按飞线补齐布线，再运行关卡检查。"
+      },
+      "network": {
+        "verbatim": true,
+        "look": "在 PCB 上查看 {network} 网络，找到 {expectedPads[0]} 和 {expectedPads[1]} 之间的飞线。",
+        "why": "检查仍显示这条飞线，说明 {network} 还未实现题目要求的两焊盘铜线连接。",
+        "how": "用布线工具沿 {network} 的飞线从 {expectedPads[0]} 布线到 {expectedPads[1]}，确保走线接到两个焊盘。重新运行关卡检查，确认这条飞线消失且 {network} 项通过。",
+        "displayOverrides": {
+          "1": {"look": "在 PCB 上找到 {network} 网络，看看 {expectedPads[0]} 和 {expectedPads[1]} 之间的飞线。"}
+        }
+      },
+      "position": {
+        "look": "在 PCB 上找到 {reference}，观察它的锚点位置。",
+        "why": "检查显示 {reference} 的锚点在指定区域外。",
+        "how": "把 {reference} 的锚点移进题目指定区域，确认受影响的走线后重新检查。"
+      },
+      "drc": {
+        "look": "在 EDA 的 DRC 结果里找到本次报告的违规对象。",
+        "why": "本关要求短路、间距和线宽检查全部通过。",
+        "how": "依据这次 DRC 报告调整对应位置，保存后重新检查。"
+      },
+      "passed": {
+        "verbatim": true,
+        "look": "当前五项检查全部通过。",
+        "why": "最新检查确认五项均符合第 2 关要求，总分为 {total} 分。",
+        "how": "可以提交本关。"
+      }
+    }
+  }
+}

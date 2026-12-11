@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第 2 关 · PCB 布局布线练习</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="wordmark"><span class="chip" aria-hidden="true"></span>PCB 布局布线练习</div>
+      <span class="connection" id="connection"><span></span>等待打开练习</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="lesson" aria-labelledby="lesson-title">
+      <div class="lesson-text">
+        <p class="eyebrow">第 2 关 · 器件摆放与布线</p>
+        <h1 id="lesson-title">给指示灯板<br>装上电源接口</h1>
+        <p class="intro">电源线从外壳左侧插入，右侧窗口要能看到指示灯。把 <span class="ref">J1</span> 摆到左边、插口朝左，将 <span class="ref">D1</span> 放进右侧可视区，并接通三条网络。</p>
+      </div>
+      <figure class="board-figure">
+        <canvas id="board" width="460" height="240" role="img" aria-label="题目示意。电源接口 J1 位于板框左侧并朝外，LED D1 位于右侧可视区。"></canvas>
+        <figcaption><span>题目示意</span><span>PCB 顶视图</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="controls" aria-labelledby="board-label">
+      <div class="controls-inner">
+        <div class="board-select">
+          <label for="exercise" id="board-label">练习板</label>
+          <div class="select-wrap"><select id="exercise">
+            <option value="j1">J1 朝向练习</option>
+            <option value="led">LED_A 布线练习</option>
+          </select></div>
+        </div>
+        <button class="button button-secondary" type="button" id="open">在 EDA 打开练习</button>
+        <button class="button button-primary" type="button" id="check" disabled><span class="refresh-icon" aria-hidden="true"></span>重新检查</button>
+      </div>
+      <p id="action-note" class="action-note" aria-live="polite">打开练习后，在嘉立创 EDA 修改并保存，再点「重新检查」。</p>
+      <p id="action-error" class="action-error" role="alert" hidden></p>
+    </section>
+
+    <div class="results">
+      <section class="panel scoring" aria-labelledby="scoring-title">
+        <header class="panel-header">
+          <div><h2 id="scoring-title">分项得分</h2><p id="score-note" class="panel-note">五项都通过即可提交</p></div>
+          <span class="grade-state" id="grade-state">待检查</span>
+        </header>
+        <div class="total" aria-live="polite"><span id="total">—</span><span class="total-max" id="maximum">/ {{maximum}}</span></div>
+        <ul class="score-list" id="scores" aria-label="五项评分" data-rules="{{rules}}"></ul>
+      </section>
+
+      <section class="panel coaching" aria-labelledby="coaching-title">
+        <header class="panel-header">
+          <div><h2 id="coaching-title">AI 助教</h2><p id="hints-note" class="panel-note" aria-live="polite">根据当次检查，按需展开提示</p></div>
+          <span class="coach-icon" aria-hidden="true">✦</span>
+        </header>
+        <ol class="hint-list" id="hints"></ol>
+        <p class="coach-footer">提示会随重新检查更新。</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
