@@ -1,0 +1,113 @@
+{
+  "individualCommands": {
+    "layout-level2-correct": {
+      "total": 100,
+      "hintLevels": [
+        3
+      ],
+      "rawRun": "20261211-165528-218253"
+    },
+    "layout-level2-j1-reversed": {
+      "total": 80,
+      "hintLevels": [
+        1,
+        3
+      ],
+      "rawRun": "20261211-165606-423060"
+    },
+    "layout-level2-missing-led-a": {
+      "total": 90,
+      "hintLevels": [
+        1,
+        3
+      ],
+      "rawRun": "20261211-170900-831869"
+    },
+    "keepout-demo-component": {
+      "total": 0,
+      "hintLevels": [
+        3
+      ],
+      "rawRun": "20261211-171016-361515"
+    },
+    "keepout-demo-trace": {
+      "total": 0,
+      "hintLevels": [
+        3
+      ],
+      "rawRun": "20261211-171057-694345"
+    },
+    "dfm-demo-edge": {
+      "total": 55,
+      "hintLevels": [
+        3
+      ],
+      "rawRun": "20261211-171144-558142"
+    },
+    "dfm-demo-compound": {
+      "total": 65,
+      "hintLevels": [
+        3
+      ],
+      "rawRun": "20261211-171227-139896"
+    },
+    "dfm-demo-boundary": {
+      "total": 100,
+      "hintLevels": [
+        3
+      ],
+      "rawRun": "20261211-171312-793572"
+    }
+  },
+  "fullReplay": {
+    "rawRun": "20261211-165955-019772",
+    "scores": {
+      "layout-level2-correct": 100,
+      "layout-level2-j1-reversed": 80,
+      "layout-level2-missing-led-a": 90,
+      "keepout-demo-correct": 100,
+      "keepout-demo-component": 0,
+      "keepout-demo-trace": 0,
+      "keepout-demo-boundary": 0,
+      "dfm-demo-correct": 100,
+      "dfm-demo-width": 65,
+      "dfm-demo-edge": 55,
+      "dfm-demo-compound": 65,
+      "dfm-demo-boundary": 100
+    },
+    "boundaryReopensMatched": true,
+    "inSessionRepairs": {
+      "layout-level2-j1-reversed": {
+        "before": 80,
+        "after": 100,
+        "edaSessionId": "cc196845-641c-46ba-8cb5-fbba53c6ffe1",
+        "lastHint": "可以提交本关。"
+      },
+      "layout-level2-missing-led-a": {
+        "before": 90,
+        "after": 100,
+        "edaSessionId": "d087d484-833a-434a-a2e0-5572db44a99a",
+        "lastHint": "可以提交本关。"
+      },
+      "keepout-demo-trace": {
+        "before": 0,
+        "after": 100,
+        "edaSessionId": "815f051e-539a-47e9-a0c8-a3e78e74ffb7",
+        "lastHint": "可以提交本次验证。"
+      },
+      "dfm-demo-compound": {
+        "before": 65,
+        "after": 100,
+        "edaSessionId": "891528d6-afc0-48c2-9f2e-07da059cc994",
+        "lastHint": "可以提交本次验证。"
+      }
+    },
+    "pendingCases": {
+      "keepout-demo-correct.wrong-page.grade": "请切换到禁布区验证工程的 PCB1 图页后重新检查。",
+      "dfm-demo-correct.wrong-page.grade": "请切换到 DFM 验证工程的 PCB1 图页后重新检查。",
+      "template.changed.grade": "板框与第 2 关原始工程不一致。",
+      "incomplete.simulated.grade": "EDA 的 DRC 分类结果不完整，请重新检查。"
+    },
+    "templateFallbackTestsPassed": true
+  }
+}

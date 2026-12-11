@@ -1,0 +1,46 @@
+{
+  "project": "layout-level2-missing-led-a",
+  "status": "failed",
+  "score": 90,
+  "maximum": 100,
+  "focus": {
+    "kind": "network",
+    "network": "LED_A",
+    "expectedPads": [
+      "R1.2",
+      "D1.1"
+    ],
+    "ratlines": [
+      {
+        "from": "R1.2",
+        "to": "D1.1"
+      }
+    ]
+  },
+  "provider": "Codex CLI",
+  "model": "gpt-6.2-sol",
+  "modelUsage": {
+    "input_tokens": 17318,
+    "cached_input_tokens": 12160,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 124,
+    "reasoning_output_tokens": 0
+  },
+  "hints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "在 PCB 上查看 LED_A 网络，找到 R1.2 和 D1.1 之间的飞线。"
+    },
+    {
+      "level": 2,
+      "label": "为什么",
+      "text": "检查仍显示这条飞线，说明 LED_A 还未实现题目要求的两焊盘铜线连接。"
+    },
+    {
+      "level": 3,
+      "label": "怎么改",
+      "text": "用布线工具沿 LED_A 的飞线从 R1.2 布线到 D1.1，确保走线接到两个焊盘。重新运行关卡检查，确认这条飞线消失且 LED_A 项通过。"
+    }
+  ]
+}

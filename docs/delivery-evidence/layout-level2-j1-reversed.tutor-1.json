@@ -1,0 +1,29 @@
+{
+  "project": "layout-level2-j1-reversed",
+  "status": "failed",
+  "score": 80,
+  "maximum": 100,
+  "focus": {
+    "kind": "orientation",
+    "reference": "J1",
+    "actualDegrees": 270,
+    "requiredDegrees": 90,
+    "requiredOpening": "朝板框左边"
+  },
+  "provider": "Codex CLI",
+  "model": "gpt-6.2-sol",
+  "modelUsage": {
+    "input_tokens": 17197,
+    "cached_input_tokens": 12160,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 149,
+    "reasoning_output_tokens": 0
+  },
+  "hints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+    }
+  ]
+}
