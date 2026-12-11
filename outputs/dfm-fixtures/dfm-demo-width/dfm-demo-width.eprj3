@@ -1,0 +1,96 @@
+{
+  "name": "dfm-demo-width",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-10 18:47:28",
+  "updated_at": "2026-12-10 18:47:28",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "PCB Layout Lesson 2 - LED indicator",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "f44f7b0e3d6b2311",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "d86b1ac13f9f3059": {
+        "uuid": "d86b1ac13f9f3059",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "61f5e68d4050b446": {
+        "uuid": "61f5e68d4050b446",
+        "name": "Schematic1",
+        "board": "d86b1ac13f9f3059",
+        "source": "",
+        "version": "1796899724369",
+        "updateTime": 1796899724369
+      }
+    },
+    "sheets": {
+      "002575317d5bbf4d": {
+        "uuid": "002575317d5bbf4d",
+        "title": "P1",
+        "schematic_uuid": "61f5e68d4050b446",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796899724369",
+        "updateTime": 1796899724369
+      }
+    },
+    "pcbs": {
+      "3c4597a9391c30d8": {
+        "uuid": "3c4597a9391c30d8",
+        "title": "PCB1",
+        "board": "d86b1ac13f9f3059",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796978410177",
+        "updateTime": 1796978410177
+      }
+    },
+    "panels": {
+      "4c30c19cd9f6cafc": {
+        "uuid": "4c30c19cd9f6cafc",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "f44f7b0e3d6b2311",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "project": "layout-level2-missing-led-a",
+  "status": "failed",
+  "score": 90,
+  "maximum": 100,
+  "focus": {
+    "kind": "network",
+    "network": "LED_A",
+    "expectedPads": [
+      "R1.2",
+      "D1.1"
+    ],
+    "ratlines": [
+      {
+        "from": "R1.2",
+        "to": "D1.1"
+      }
+    ]
+  },
+  "provider": "Codex CLI",
+  "model": "gpt-6.2-sol",
+  "modelUsage": {
+    "input_tokens": 17320,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 132,
+    "reasoning_output_tokens": 0
+  },
+  "hints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "在 PCB 上找到 LED_A 网络，看看 R1.2 和 D1.1 之间的飞线。"
+    }
+  ]
+}

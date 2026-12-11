@@ -1,0 +1,1183 @@
+{
+  "comparisonScope": "EDA grade value and tutor responses excluding modelUsage; pending results have no points.",
+  "level2": {
+    "correct.grade.json": {
+      "total": {
+        "before": 100,
+        "after": 100
+      },
+      "differingFields": []
+    },
+    "j1-reversed.grade.json": {
+      "total": {
+        "before": 80,
+        "after": 80
+      },
+      "differingFields": []
+    },
+    "j1-reversed.tutor-1.json": {
+      "total": {
+        "before": 80,
+        "after": 80
+      },
+      "differingFields": []
+    },
+    "j1-reversed.tutor-3.json": {
+      "total": {
+        "before": 80,
+        "after": 80
+      },
+      "differingFields": []
+    },
+    "missing-led-a.grade.json": {
+      "total": {
+        "before": 90,
+        "after": 90
+      },
+      "differingFields": []
+    },
+    "missing-led-a.tutor-1.json": {
+      "total": {
+        "before": 90,
+        "after": 90
+      },
+      "differingFields": []
+    },
+    "missing-led-a.tutor-3.json": {
+      "total": {
+        "before": 90,
+        "after": 90
+      },
+      "differingFields": []
+    }
+  },
+  "keepout": {
+    "boundary-reopened.grade.json": {
+      "total": {
+        "before": 0,
+        "after": 0
+      },
+      "differingFields": []
+    },
+    "boundary.grade.json": {
+      "total": {
+        "before": 0,
+        "after": 0
+      },
+      "differingFields": []
+    },
+    "component.grade.json": {
+      "total": {
+        "before": 0,
+        "after": 0
+      },
+      "differingFields": []
+    },
+    "correct.grade.json": {
+      "total": {
+        "before": 100,
+        "after": 100
+      },
+      "differingFields": []
+    },
+    "repair-after.grade.json": {
+      "total": {
+        "before": 100,
+        "after": 100
+      },
+      "differingFields": []
+    },
+    "repair-after.tutor.json": {
+      "total": {
+        "before": 100,
+        "after": 100
+      },
+      "differingFields": []
+    },
+    "repair-before.grade.json": {
+      "total": {
+        "before": 0,
+        "after": 0
+      },
+      "differingFields": []
+    },
+    "repair-before.tutor.json": {
+      "total": {
+        "before": 0,
+        "after": 0
+      },
+      "differingFields": []
+    },
+    "trace.grade.json": {
+      "total": {
+        "before": 0,
+        "after": 0
+      },
+      "differingFields": []
+    },
+    "wrong-page.grade.json": {
+      "total": {
+        "before": null,
+        "after": null
+      },
+      "differingFields": []
+    }
+  },
+  "dfm": {
+    "correct": {
+      "status": "passed",
+      "total": 100,
+      "checks": [
+        {
+          "id": "trace-width",
+          "label": "最小线宽",
+          "points": 35,
+          "maximum": 35,
+          "passed": true,
+          "thresholdMil": 10,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 14,
+          "inspected": {
+            "Line": 16
+          },
+          "violations": []
+        },
+        {
+          "id": "board-edge",
+          "label": "铜到板边间距",
+          "points": 45,
+          "maximum": 45,
+          "passed": true,
+          "thresholdMil": 25,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 102.679492,
+          "inspected": {
+            "Line": 16,
+            "Pad": 7,
+            "Via": 1,
+            "Pour": 1
+          },
+          "violations": []
+        },
+        {
+          "id": "reserved-area",
+          "label": "走线避开保留区",
+          "points": 20,
+          "maximum": 20,
+          "passed": true,
+          "region": {
+            "id": "DFM_KEEP_OUT_A",
+            "dataMil": {
+              "minX": 530,
+              "maxX": 650,
+              "minY": 151,
+              "maxY": 168
+            },
+            "canvasMil": {
+              "minX": 330,
+              "maxX": 450,
+              "minY": 1,
+              "maxY": 18
+            },
+            "toleranceMil": 1
+          },
+          "violations": []
+        }
+      ]
+    },
+    "width": {
+      "status": "failed",
+      "total": 65,
+      "checks": [
+        {
+          "id": "trace-width",
+          "label": "最小线宽",
+          "points": 0,
+          "maximum": 35,
+          "passed": false,
+          "thresholdMil": 10,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 6,
+          "inspected": {
+            "Line": 16
+          },
+          "violations": [
+            {
+              "primitiveType": "Line",
+              "primitiveId": "b8c770d024ff8864",
+              "layer": 1,
+              "net": "",
+              "measuredMil": 6,
+              "thresholdMil": 10,
+              "position": {
+                "dataMil": {
+                  "x": 470,
+                  "y": 190
+                },
+                "canvasMil": {
+                  "x": 270,
+                  "y": 40
+                }
+              },
+              "start": {
+                "dataMil": {
+                  "x": 470,
+                  "y": 190
+                },
+                "canvasMil": {
+                  "x": 270,
+                  "y": 40
+                }
+              },
+              "end": {
+                "dataMil": {
+                  "x": 730,
+                  "y": 190
+                },
+                "canvasMil": {
+                  "x": 530,
+                  "y": 40
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "board-edge",
+          "label": "铜到板边间距",
+          "points": 45,
+          "maximum": 45,
+          "passed": true,
+          "thresholdMil": 25,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 102.679492,
+          "inspected": {
+            "Line": 16,
+            "Pad": 7,
+            "Via": 1,
+            "Pour": 1
+          },
+          "violations": []
+        },
+        {
+          "id": "reserved-area",
+          "label": "走线避开保留区",
+          "points": 20,
+          "maximum": 20,
+          "passed": true,
+          "region": {
+            "id": "DFM_KEEP_OUT_A",
+            "dataMil": {
+              "minX": 530,
+              "maxX": 650,
+              "minY": 151,
+              "maxY": 168
+            },
+            "canvasMil": {
+              "minX": 330,
+              "maxX": 450,
+              "minY": 1,
+              "maxY": 18
+            },
+            "toleranceMil": 1
+          },
+          "violations": []
+        }
+      ]
+    },
+    "edge": {
+      "status": "failed",
+      "total": 55,
+      "checks": [
+        {
+          "id": "trace-width",
+          "label": "最小线宽",
+          "points": 35,
+          "maximum": 35,
+          "passed": true,
+          "thresholdMil": 10,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 14,
+          "inspected": {
+            "Line": 16
+          },
+          "violations": []
+        },
+        {
+          "id": "board-edge",
+          "label": "铜到板边间距",
+          "points": 0,
+          "maximum": 45,
+          "passed": false,
+          "thresholdMil": 25,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 13,
+          "inspected": {
+            "Line": 16,
+            "Pad": 7,
+            "Via": 1,
+            "Pour": 1
+          },
+          "violations": [
+            {
+              "primitiveType": "Line",
+              "primitiveId": "8c055ac214d60ae8",
+              "layer": 1,
+              "net": "",
+              "measuredMil": 13,
+              "thresholdMil": 25,
+              "position": {
+                "dataMil": {
+                  "x": 470,
+                  "y": 20
+                },
+                "canvasMil": {
+                  "x": 270,
+                  "y": -130
+                }
+              },
+              "start": {
+                "dataMil": {
+                  "x": 470,
+                  "y": 20
+                },
+                "canvasMil": {
+                  "x": 270,
+                  "y": -130
+                }
+              },
+              "end": {
+                "dataMil": {
+                  "x": 730,
+                  "y": 20
+                },
+                "canvasMil": {
+                  "x": 530,
+                  "y": -130
+                }
+              },
+              "nearestEdge": {
+                "start": {
+                  "x": 1400,
+                  "y": 0
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "reserved-area",
+          "label": "走线避开保留区",
+          "points": 20,
+          "maximum": 20,
+          "passed": true,
+          "region": {
+            "id": "DFM_KEEP_OUT_A",
+            "dataMil": {
+              "minX": 530,
+              "maxX": 650,
+              "minY": 151,
+              "maxY": 168
+            },
+            "canvasMil": {
+              "minX": 330,
+              "maxX": 450,
+              "minY": 1,
+              "maxY": 18
+            },
+            "toleranceMil": 1
+          },
+          "violations": []
+        }
+      ]
+    },
+    "compound": {
+      "status": "failed",
+      "total": 65,
+      "checks": [
+        {
+          "id": "trace-width",
+          "label": "最小线宽",
+          "points": 0,
+          "maximum": 35,
+          "passed": false,
+          "thresholdMil": 10,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 6,
+          "inspected": {
+            "Line": 16
+          },
+          "violations": [
+            {
+              "primitiveType": "Line",
+              "primitiveId": "0193a436adc2ecb7",
+              "layer": 1,
+              "net": "",
+              "measuredMil": 6,
+              "thresholdMil": 10,
+              "position": {
+                "dataMil": {
+                  "x": 470,
+                  "y": 160
+                },
+                "canvasMil": {
+                  "x": 270,
+                  "y": 10
+                }
+              },
+              "start": {
+                "dataMil": {
+                  "x": 470,
+                  "y": 160
+                },
+                "canvasMil": {
+                  "x": 270,
+                  "y": 10
+                }
+              },
+              "end": {
+                "dataMil": {
+                  "x": 730,
+                  "y": 160
+                },
+                "canvasMil": {
+                  "x": 530,
+                  "y": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "board-edge",
+          "label": "铜到板边间距",
+          "points": 45,
+          "maximum": 45,
+          "passed": true,
+          "thresholdMil": 25,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 102.679492,
+          "inspected": {
+            "Line": 16,
+            "Pad": 7,
+            "Via": 1,
+            "Pour": 1
+          },
+          "violations": []
+        },
+        {
+          "id": "reserved-area",
+          "label": "走线避开保留区",
+          "points": 20,
+          "maximum": 20,
+          "passed": false,
+          "region": {
+            "id": "DFM_KEEP_OUT_A",
+            "dataMil": {
+              "minX": 530,
+              "maxX": 650,
+              "minY": 151,
+              "maxY": 168
+            },
+            "canvasMil": {
+              "minX": 330,
+              "maxX": 450,
+              "minY": 1,
+              "maxY": 18
+            },
+            "toleranceMil": 1
+          },
+          "violations": [
+            {
+              "primitiveType": "Line",
+              "primitiveId": "0193a436adc2ecb7",
+              "regionId": "DFM_KEEP_OUT_A",
+              "layer": 1,
+              "net": "",
+              "lineWidthMil": 6,
+              "start": {
+                "dataMil": {
+                  "x": 470,
+                  "y": 160
+                },
+                "canvasMil": {
+                  "x": 270,
+                  "y": 10
+                }
+              },
+              "end": {
+                "dataMil": {
+                  "x": 730,
+                  "y": 160
+                },
+                "canvasMil": {
+                  "x": 530,
+                  "y": 10
+                }
+              }
+            }
+          ],
+          "deductionWaived": true
+        }
+      ]
+    },
+    "boundary": {
+      "status": "passed",
+      "total": 100,
+      "checks": [
+        {
+          "id": "trace-width",
+          "label": "最小线宽",
+          "points": 35,
+          "maximum": 35,
+          "passed": true,
+          "thresholdMil": 10,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 10,
+          "inspected": {
+            "Line": 16
+          },
+          "violations": []
+        },
+        {
+          "id": "board-edge",
+          "label": "铜到板边间距",
+          "points": 45,
+          "maximum": 45,
+          "passed": true,
+          "thresholdMil": 25,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 25,
+          "inspected": {
+            "Line": 16,
+            "Pad": 7,
+            "Via": 1,
+            "Pour": 1
+          },
+          "violations": []
+        },
+        {
+          "id": "reserved-area",
+          "label": "走线避开保留区",
+          "points": 20,
+          "maximum": 20,
+          "passed": true,
+          "region": {
+            "id": "DFM_KEEP_OUT_A",
+            "dataMil": {
+              "minX": 530,
+              "maxX": 650,
+              "minY": 151,
+              "maxY": 168
+            },
+            "canvasMil": {
+              "minX": 330,
+              "maxX": 450,
+              "minY": 1,
+              "maxY": 18
+            },
+            "toleranceMil": 1
+          },
+          "violations": []
+        }
+      ]
+    },
+    "boundary-reopened": {
+      "status": "passed",
+      "total": 100,
+      "checks": [
+        {
+          "id": "trace-width",
+          "label": "最小线宽",
+          "points": 35,
+          "maximum": 35,
+          "passed": true,
+          "thresholdMil": 10,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 10,
+          "inspected": {
+            "Line": 16
+          },
+          "violations": []
+        },
+        {
+          "id": "board-edge",
+          "label": "铜到板边间距",
+          "points": 45,
+          "maximum": 45,
+          "passed": true,
+          "thresholdMil": 25,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 25,
+          "inspected": {
+            "Line": 16,
+            "Pad": 7,
+            "Via": 1,
+            "Pour": 1
+          },
+          "violations": []
+        },
+        {
+          "id": "reserved-area",
+          "label": "走线避开保留区",
+          "points": 20,
+          "maximum": 20,
+          "passed": true,
+          "region": {
+            "id": "DFM_KEEP_OUT_A",
+            "dataMil": {
+              "minX": 530,
+              "maxX": 650,
+              "minY": 151,
+              "maxY": 168
+            },
+            "canvasMil": {
+              "minX": 330,
+              "maxX": 450,
+              "minY": 1,
+              "maxY": 18
+            },
+            "toleranceMil": 1
+          },
+          "violations": []
+        }
+      ]
+    },
+    "wrong-page": {
+      "status": "pending",
+      "total": null,
+      "reason": "请切换到 DFM 验证工程的 PCB1 图页后重新检查。"
+    },
+    "repair-before": {
+      "status": "failed",
+      "total": 65,
+      "checks": [
+        {
+          "id": "trace-width",
+          "label": "最小线宽",
+          "points": 0,
+          "maximum": 35,
+          "passed": false,
+          "thresholdMil": 10,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 6,
+          "inspected": {
+            "Line": 16
+          },
+          "violations": [
+            {
+              "primitiveType": "Line",
+              "primitiveId": "0193a436adc2ecb7",
+              "layer": 1,
+              "net": "",
+              "measuredMil": 6,
+              "thresholdMil": 10,
+              "position": {
+                "dataMil": {
+                  "x": 470,
+                  "y": 160
+                },
+                "canvasMil": {
+                  "x": 270,
+                  "y": 10
+                }
+              },
+              "start": {
+                "dataMil": {
+                  "x": 470,
+                  "y": 160
+                },
+                "canvasMil": {
+                  "x": 270,
+                  "y": 10
+                }
+              },
+              "end": {
+                "dataMil": {
+                  "x": 730,
+                  "y": 160
+                },
+                "canvasMil": {
+                  "x": 530,
+                  "y": 10
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "board-edge",
+          "label": "铜到板边间距",
+          "points": 45,
+          "maximum": 45,
+          "passed": true,
+          "thresholdMil": 25,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 102.679492,
+          "inspected": {
+            "Line": 16,
+            "Pad": 7,
+            "Via": 1,
+            "Pour": 1
+          },
+          "violations": []
+        },
+        {
+          "id": "reserved-area",
+          "label": "走线避开保留区",
+          "points": 20,
+          "maximum": 20,
+          "passed": false,
+          "region": {
+            "id": "DFM_KEEP_OUT_A",
+            "dataMil": {
+              "minX": 530,
+              "maxX": 650,
+              "minY": 151,
+              "maxY": 168
+            },
+            "canvasMil": {
+              "minX": 330,
+              "maxX": 450,
+              "minY": 1,
+              "maxY": 18
+            },
+            "toleranceMil": 1
+          },
+          "violations": [
+            {
+              "primitiveType": "Line",
+              "primitiveId": "0193a436adc2ecb7",
+              "regionId": "DFM_KEEP_OUT_A",
+              "layer": 1,
+              "net": "",
+              "lineWidthMil": 6,
+              "start": {
+                "dataMil": {
+                  "x": 470,
+                  "y": 160
+                },
+                "canvasMil": {
+                  "x": 270,
+                  "y": 10
+                }
+              },
+              "end": {
+                "dataMil": {
+                  "x": 730,
+                  "y": 160
+                },
+                "canvasMil": {
+                  "x": 530,
+                  "y": 10
+                }
+              }
+            }
+          ],
+          "deductionWaived": true
+        }
+      ]
+    },
+    "repair-after": {
+      "status": "passed",
+      "total": 100,
+      "checks": [
+        {
+          "id": "trace-width",
+          "label": "最小线宽",
+          "points": 35,
+          "maximum": 35,
+          "passed": true,
+          "thresholdMil": 10,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 14,
+          "inspected": {
+            "Line": 16
+          },
+          "violations": []
+        },
+        {
+          "id": "board-edge",
+          "label": "铜到板边间距",
+          "points": 45,
+          "maximum": 45,
+          "passed": true,
+          "thresholdMil": 25,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 102.679492,
+          "inspected": {
+            "Line": 16,
+            "Pad": 7,
+            "Via": 1,
+            "Pour": 1
+          },
+          "violations": []
+        },
+        {
+          "id": "reserved-area",
+          "label": "走线避开保留区",
+          "points": 20,
+          "maximum": 20,
+          "passed": true,
+          "region": {
+            "id": "DFM_KEEP_OUT_A",
+            "dataMil": {
+              "minX": 530,
+              "maxX": 650,
+              "minY": 151,
+              "maxY": 168
+            },
+            "canvasMil": {
+              "minX": 330,
+              "maxX": 450,
+              "minY": 1,
+              "maxY": 18
+            },
+            "toleranceMil": 1
+          },
+          "violations": []
+        }
+      ]
+    },
+    "native-region-error": {
+      "status": "pending",
+      "total": null,
+      "reason": "EDA 的禁布区查询未完成，请重新检查。单多边形验证不通过"
+    },
+    "raised-threshold-copper": {
+      "status": "failed",
+      "total": 55,
+      "checks": [
+        {
+          "id": "trace-width",
+          "label": "最小线宽",
+          "points": 35,
+          "maximum": 35,
+          "passed": true,
+          "thresholdMil": 10,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 14,
+          "inspected": {
+            "Line": 16
+          },
+          "violations": []
+        },
+        {
+          "id": "board-edge",
+          "label": "铜到板边间距",
+          "points": 0,
+          "maximum": 45,
+          "passed": false,
+          "thresholdMil": 145,
+          "toleranceMil": 0.01,
+          "minimumMeasuredMil": 102.679492,
+          "inspected": {
+            "Line": 16,
+            "Pad": 7,
+            "Via": 1,
+            "Pour": 1
+          },
+          "violations": [
+            {
+              "primitiveType": "Pad",
+              "primitiveId": "74507a38aad33cce",
+              "layer": 1,
+              "net": "",
+              "measuredMil": 102.679492,
+              "thresholdMil": 145,
+              "position": {
+                "dataMil": {
+                  "x": 820,
+                  "y": 135
+                },
+                "canvasMil": {
+                  "x": 620,
+                  "y": -15
+                }
+              },
+              "nearestEdge": {
+                "start": {
+                  "x": 1400,
+                  "y": 0
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "primitiveType": "Pour",
+              "primitiveId": "8e88d47188a7f548",
+              "layer": 1,
+              "net": "GND",
+              "measuredMil": 104,
+              "thresholdMil": 145,
+              "position": {
+                "dataMil": {
+                  "x": 974,
+                  "y": 104
+                },
+                "canvasMil": {
+                  "x": 774,
+                  "y": -46
+                }
+              },
+              "nearestEdge": {
+                "start": {
+                  "x": 1400,
+                  "y": 0
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "primitiveType": "Via",
+              "primitiveId": "66be8b642651e502",
+              "layer": null,
+              "net": "",
+              "measuredMil": 120,
+              "thresholdMil": 145,
+              "position": {
+                "dataMil": {
+                  "x": 900,
+                  "y": 135
+                },
+                "canvasMil": {
+                  "x": 700,
+                  "y": -15
+                }
+              },
+              "nearestEdge": {
+                "start": {
+                  "x": 1400,
+                  "y": 0
+                },
+                "end": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "primitiveType": "Line",
+              "primitiveId": "216498eb2aeb21a6",
+              "layer": 1,
+              "net": "GND",
+              "measuredMil": 131,
+              "thresholdMil": 145,
+              "position": {
+                "dataMil": {
+                  "x": 1260,
+                  "y": 495
+                },
+                "canvasMil": {
+                  "x": 1060,
+                  "y": 345
+                }
+              },
+              "start": {
+                "dataMil": {
+                  "x": 1260,
+                  "y": 495
+                },
+                "canvasMil": {
+                  "x": 1060,
+                  "y": 345
+                }
+              },
+              "end": {
+                "dataMil": {
+                  "x": 1225,
+                  "y": 530
+                },
+                "canvasMil": {
+                  "x": 1025,
+                  "y": 380
+                }
+              },
+              "nearestEdge": {
+                "start": {
+                  "x": 1400,
+                  "y": 900
+                },
+                "end": {
+                  "x": 1400,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "primitiveType": "Line",
+              "primitiveId": "35b25c2e2e1afb34",
+              "layer": 1,
+              "net": "GND",
+              "measuredMil": 131,
+              "thresholdMil": 145,
+              "position": {
+                "dataMil": {
+                  "x": 1260,
+                  "y": 290
+                },
+                "canvasMil": {
+                  "x": 1060,
+                  "y": 140
+                }
+              },
+              "start": {
+                "dataMil": {
+                  "x": 1260,
+                  "y": 290
+                },
+                "canvasMil": {
+                  "x": 1060,
+                  "y": 140
+                }
+              },
+              "end": {
+                "dataMil": {
+                  "x": 1260,
+                  "y": 495
+                },
+                "canvasMil": {
+                  "x": 1060,
+                  "y": 345
+                }
+              },
+              "nearestEdge": {
+                "start": {
+                  "x": 1400,
+                  "y": 900
+                },
+                "end": {
+                  "x": 1400,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "primitiveType": "Line",
+              "primitiveId": "e1a5be6e99acb762",
+              "layer": 1,
+              "net": "GND",
+              "measuredMil": 131,
+              "thresholdMil": 145,
+              "position": {
+                "dataMil": {
+                  "x": 1260,
+                  "y": 290
+                },
+                "canvasMil": {
+                  "x": 1060,
+                  "y": 140
+                }
+              },
+              "start": {
+                "dataMil": {
+                  "x": 1215,
+                  "y": 245
+                },
+                "canvasMil": {
+                  "x": 1015,
+                  "y": 95
+                }
+              },
+              "end": {
+                "dataMil": {
+                  "x": 1260,
+                  "y": 290
+                },
+                "canvasMil": {
+                  "x": 1060,
+                  "y": 140
+                }
+              },
+              "nearestEdge": {
+                "start": {
+                  "x": 1400,
+                  "y": 900
+                },
+                "end": {
+                  "x": 1400,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "reserved-area",
+          "label": "走线避开保留区",
+          "points": 20,
+          "maximum": 20,
+          "passed": true,
+          "region": {
+            "id": "DFM_KEEP_OUT_A",
+            "dataMil": {
+              "minX": 530,
+              "maxX": 650,
+              "minY": 151,
+              "maxY": 168
+            },
+            "canvasMil": {
+              "minX": 330,
+              "maxX": 450,
+              "minY": 1,
+              "maxY": 18
+            },
+            "toleranceMil": 1
+          },
+          "violations": []
+        }
+      ]
+    }
+  },
+  "dfmBoundaryDifferingFields": [],
+  "dfmRepair": {
+    "sessionId": "e18d2720-6bbc-4606-8029-158c365c9300",
+    "savedPcbChanged": true,
+    "before": 65,
+    "after": 100
+  },
+  "dfmRepairBeforeHints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "在 PCB 上查看 Line 0193a436adc2ecb7，画布坐标为 (270, 10) → (530, 10) mil。"
+    },
+    {
+      "level": 2,
+      "label": "为什么",
+      "text": "这段走线实测宽 6 mil，规则阈值为 10 mil。"
+    },
+    {
+      "level": 3,
+      "label": "怎么改",
+      "text": "将这段走线加宽到至少 10 mil，保存后重新检查。"
+    }
+  ],
+  "dfmRepairAfterHints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "DFM 验证检查已通过。"
+    },
+    {
+      "level": 2,
+      "label": "为什么",
+      "text": "本次测得的线宽、板边间距和走线位置都符合配置。"
+    },
+    {
+      "level": 3,
+      "label": "怎么改",
+      "text": "可以提交本次验证。"
+    }
+  ]
+}

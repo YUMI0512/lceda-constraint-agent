@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"project":"keepout-demo-trace","pcb":"PCB1","status":"passed","total":100,"maximum":100,"openNetworks":[],"checks":[{"id":"reserved-area","label":"器件与铜线避开保留区","points":100,"maximum":100,"passed":true,"region":{"id":"KEEP_OUT_A","dataMil":{"minX":500,"maxX":650,"minY":270,"maxY":350},"canvasMil":{"minX":300,"maxX":450,"minY":120,"maxY":200},"toleranceMil":1},"violations":[]}],"edaDrc":{"state":"passed","totalViolations":0,"violations":[]}},"logs":[],"durationMs":615}

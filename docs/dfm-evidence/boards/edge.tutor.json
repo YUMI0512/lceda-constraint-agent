@@ -1,0 +1,40 @@
+{
+  "project": "dfm-demo-edge",
+  "status": "failed",
+  "score": 55,
+  "maximum": 100,
+  "focus": {
+    "kind": "copper_to_board_edge",
+    "reference": "8c055ac214d60ae8",
+    "primitiveType": "Line",
+    "coordinates": "(270, -130) → (530, -130)",
+    "measuredMil": 13,
+    "thresholdMil": 25
+  },
+  "provider": "Codex CLI",
+  "model": "gpt-6.2-sol",
+  "modelUsage": {
+    "input_tokens": 18372,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 109,
+    "reasoning_output_tokens": 0
+  },
+  "hints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "在 PCB 上查看 Line 8c055ac214d60ae8，画布坐标为 (270, -130) → (530, -130) mil。"
+    },
+    {
+      "level": 2,
+      "label": "为什么",
+      "text": "铜外缘到板边的实测间距为 13 mil，规则阈值为 25 mil。"
+    },
+    {
+      "level": 3,
+      "label": "怎么改",
+      "text": "把铜外缘移离板边，留足 25 mil，保存后重新检查。"
+    }
+  ]
+}

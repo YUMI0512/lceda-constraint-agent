@@ -1,0 +1,40 @@
+{
+  "project": "dfm-demo-compound",
+  "status": "failed",
+  "score": 65,
+  "maximum": 100,
+  "focus": {
+    "kind": "min_trace_width",
+    "reference": "0193a436adc2ecb7",
+    "primitiveType": "Line",
+    "coordinates": "(270, 10) → (530, 10)",
+    "measuredMil": 6,
+    "thresholdMil": 10
+  },
+  "provider": "Codex CLI",
+  "model": "gpt-6.2-sol",
+  "modelUsage": {
+    "input_tokens": 18562,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 102,
+    "reasoning_output_tokens": 0
+  },
+  "hints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "在 PCB 上查看 Line 0193a436adc2ecb7，画布坐标为 (270, 10) → (530, 10) mil。"
+    },
+    {
+      "level": 2,
+      "label": "为什么",
+      "text": "这段走线实测宽 6 mil，规则阈值为 10 mil。"
+    },
+    {
+      "level": 3,
+      "label": "怎么改",
+      "text": "将这段走线加宽到至少 10 mil，保存后重新检查。"
+    }
+  ]
+}

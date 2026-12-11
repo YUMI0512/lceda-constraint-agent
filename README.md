@@ -106,3 +106,22 @@ python -X utf8 ./outputs/level2-tutor.py --eda $eda --session $session --level 3
 正确板应通过。器件板会给出 R1 位号和锚点，走线板会给出走线 ID 和端点，边界板应稳定报告压边。修正请使用可编辑的测试副本，在同一 EDA 会话保存并复检。模型回复不符合结构或已配置的逐字模板时，助教会返回按当前证据填写的模板，CLI 记录「本次提示由模板兜底」。见[原始返回与逐字段对照](docs/keepout-evidence/)。
 
 可用 `python -B -X utf8 tests/test_keepout_tutor.py` 重跑模型回复兜底和模板插值测试。这个测试使用模拟模型回复和已保存的第 2 关分项证据。
+
+## DFM 检查器
+
+[DFM 验证配置](outputs/pcb-layout-level2-web/levels/dfm-demo.json)和[五份 EDA 对照板](outputs/dfm-fixtures/)用来验证最小线宽、铜到板边间距，以及同一走线同时命中既有禁布区时的扣分。
+
+| 字段 | 用途 |
+| --- | --- |
+| `min_trace_width` | 读取指定铜层上每段 `Line` 的 `getState_LineWidth()`，逐段比较 `thresholdMil`。 |
+| `copper_to_board_edge` | 从工程板框路径量到铜外缘。白名单支持直线 `Line`、基础 `Pad`、`Via` 和已重建的实心 `Pour`。 |
+| `parameters.primitiveTypes`、`copperLayers` | 图元类型和铜层白名单。通孔焊盘和过孔参与外缘检查。 |
+| `parameters.thresholdMil`、`toleranceMil`、`allowEdgeContact` | 设定阈值、浮点容差和板边接触策略。实测值等于阈值通过，越出板边算违规。本配置不允许铜边接触板框。 |
+| `points`、`evidence`、`hint` | 声明分值、证据字段与提示模板。每条 DFM 规则独立输出 ID、类型、层或网络、定位坐标、实测值和阈值。 |
+| `deductionGroup` | 同组同一 ID 按配置顺序扣一次。仅包含已扣分 ID 的后续规则保留失败状态和自身证据，并标记 `deductionWaived`。五份验证板中，线宽和禁布区规则同组。 |
+
+沿用安装步骤和上述 CLI 命令。将 `$name` 换为 `dfm-demo-correct`、`dfm-demo-width`、`dfm-demo-edge`、`dfm-demo-compound` 或 `dfm-demo-boundary`，将 `$path` 指向 `./outputs/dfm-fixtures/$name/$name.eprj3`，然后激活 PCB1。对照板的阈值分别为线宽 10 mil 和铜到板边 25 mil。边界板两项恰好等于各自阈值。复合板修正时请使用副本，并在同一个 EDA 会话保存和复检。
+
+板框从 11 层折线读取，计算用数据坐标 mil，证据另给出画布坐标。已填充的铺铜路径要乘 10 换算为 mil。检查器支持单闭合凸直线板框、基础矩形和椭圆焊盘、圆形过孔外缘及直线轮廓的实心铺铜。弧形板边、内槽、复杂焊盘、弧线铜和网格铺铜超出当前验证范围。未能读取必要几何或遇到 EDA 多边形错误时返回待复检，分数为空。详见[接口探测](docs/api-probe.md)与[原始返回和回归对照](docs/dfm-evidence/)。
+
+`python -B -X utf8 tests/test_dfm_tutor.py` 使用实际评分记录与模拟模型回复，验证两个 DFM 模板的插值和兜底。

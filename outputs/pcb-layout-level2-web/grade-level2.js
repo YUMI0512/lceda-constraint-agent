@@ -100,12 +100,14 @@ function shiftRegion(rect, dx, dy) {
     };
 }
 
+function isCopperLayer(layer) {
+    return Number.isInteger(layer) && (layer === 1 || layer === 2 || (layer >= 15 && layer <= 46));
+}
+
 async function exclusionCheck(rule, {byRef}) {
     const {canvasRectMil, authoredOriginMil, primitiveTypes, copperLayers, toleranceMil} = rule.parameters;
     const {minX, maxX, minY, maxY} = canvasRectMil;
     const {x, y} = authoredOriginMil;
-    const isCopperLayer = layer => Number.isInteger(layer) &&
-        (layer === 1 || layer === 2 || (layer >= 15 && layer <= 46));
     if (![minX, maxX, minY, maxY, x, y, toleranceMil].every(Number.isFinite) ||
         minX >= maxX || minY >= maxY || toleranceMil < 0 ||
         !Array.isArray(primitiveTypes) || !primitiveTypes.length ||
@@ -160,12 +162,185 @@ async function exclusionCheck(rule, {byRef}) {
     }
 }
 
+function dfmPoint(x, y) {
+    if (![x, y].every(Number.isFinite)) throw new Error('铜图元坐标不完整。');
+    return {x, y};
+}
+
+function location(point, {offsetX, offsetY}) {
+    return {dataMil: point, canvasMil: {x: point.x - offsetX, y: point.y - offsetY}};
+}
+
+function lineGeometry(line) {
+    const start = dfmPoint(line.getState_StartX(), line.getState_StartY());
+    const end = dfmPoint(line.getState_EndX(), line.getState_EndY());
+    const width = line.getState_LineWidth();
+    if (!Number.isFinite(width) || width <= 0) throw new Error('无法读取有效的走线宽度。');
+    return {points: [start, end], width, radius: width / 2};
+}
+
+function straightPath(source, scale = 1) {
+    if (!Array.isArray(source)) throw new Error('缺少线性多边形路径。');
+    const points = [];
+    for (let i = 0; i < source.length;) {
+        if (source[i] === 'L') i++;
+        const point = dfmPoint(source[i], source[i + 1]);
+        points.push({x: point.x * scale, y: point.y * scale});
+        i += 2;
+    }
+    if (points.length < 3) throw new Error('线性多边形顶点不足。');
+    return points;
+}
+
+function outlineEdges(source) {
+    const points = straightPath(source);
+    const last = points.pop();
+    if (points.length < 3 || last.x !== points[0].x || last.y !== points[0].y ||
+        new Set(points.map(point => `${point.x},${point.y}`)).size !== points.length) {
+        throw new Error('板框必须是单一闭合轮廓。');
+    }
+    const pairs = points.map((point, index) => [point, points[(index + 1) % points.length]]);
+    const area = pairs.reduce((sum, [a, b]) => sum + a.x * b.y - a.y * b.x, 0);
+    if (!area) throw new Error('板框面积为零。');
+    return pairs.map(([start, end]) => {
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
+        const length = Math.hypot(dx, dy);
+        const nx = -Math.sign(area) * dy / length;
+        const ny = Math.sign(area) * dx / length;
+        if (points.some(point => (point.x - start.x) * nx + (point.y - start.y) * ny < -1e-8)) {
+            throw new Error('当前板边检查需要凸多边形板框。');
+        }
+        return {start, end, nx, ny};
+    });
+}
+
+function padGeometry(pad) {
+    const [shape, width, height, corner = 0] = pad.getState_Pad();
+    const rotation = pad.getState_Rotation();
+    if (!['RECT', 'ELLIPSE'].includes(shape) || corner !== 0 ||
+        ![width, height, rotation].every(Number.isFinite) || width <= 0 || height <= 0 ||
+        pad.getState_SpecialPad()?.length || (pad.getState_Hole() && !pad.getState_Metallization())) {
+        throw new Error(`焊盘 ${pad.getState_PrimitiveId()} 的铜形状尚不支持。`);
+    }
+    return {
+        points: [dfmPoint(pad.getState_X(), pad.getState_Y())],
+        padShape: {kind: shape, rx: width / 2, ry: height / 2, angle: rotation * Math.PI / 180},
+    };
+}
+
+async function pourGeometry(pour) {
+    const region = await pour.getCopperRegion();
+    if (region?.primitiveType !== 'Poured' || !Array.isArray(region.pourFills)) {
+        throw new Error(`铺铜 ${pour.getState_PrimitiveId()} 缺少已重建的实际铜几何。`);
+    }
+    const points = [];
+    for (const fill of region.pourFills) {
+        if (fill.fill !== true || fill.lineWidth !== 0 || !Array.isArray(fill.path?.complexPolygon)) {
+            throw new Error(`铺铜 ${pour.getState_PrimitiveId()} 的填充形状尚不支持。`);
+        }
+        // Poured paths use 10 mil per unit, unlike the source outline and primitive getters.
+        points.push(...fill.path.complexPolygon.flatMap(path => straightPath(path, 10)));
+    }
+    return {points};
+}
+
+function copperExtent(geometry, {nx, ny}) {
+    if (geometry.padShape) {
+        const {kind, rx, ry, angle} = geometry.padShape;
+        const x = rx * (nx * Math.cos(angle) + ny * Math.sin(angle));
+        const y = ry * (-nx * Math.sin(angle) + ny * Math.cos(angle));
+        return kind === 'RECT' ? Math.abs(x) + Math.abs(y) : Math.hypot(x, y);
+    }
+    return geometry.radius ?? 0;
+}
+
+async function dfmCheck(rule, {outlineSource, padReferences}) {
+    const {thresholdMil, toleranceMil, primitiveTypes, copperLayers, allowEdgeContact} = rule.parameters;
+    const widthCheck = rule.type === 'min_trace_width';
+    const readers = {
+        Line: () => eda.pcb_PrimitiveLine.getAll(),
+        Pad: () => eda.pcb_PrimitivePad.getAll(),
+        Via: () => eda.pcb_PrimitiveVia.getAll(),
+        Pour: () => eda.pcb_PrimitivePour.getAll(),
+    };
+    if (![thresholdMil, toleranceMil].every(Number.isFinite) || thresholdMil < toleranceMil || toleranceMil < 0 ||
+        !Array.isArray(primitiveTypes) || !primitiveTypes.length || new Set(primitiveTypes).size !== primitiveTypes.length ||
+        primitiveTypes.some(type => !Object.hasOwn(readers, type) || (widthCheck && type !== 'Line')) ||
+        !Array.isArray(copperLayers) || !copperLayers.length || !copperLayers.every(isCopperLayer) ||
+        (!widthCheck && typeof allowEdgeContact !== 'boolean')) {
+        throw new Error(`DFM 参数无效：${rule.id}`);
+    }
+    try {
+        const origin = await eda.pcb_Document.getCanvasOrigin();
+        if (![origin?.offsetX, origin?.offsetY].every(Number.isFinite)) throw new Error('画布原点不完整。');
+        const edges = widthCheck ? [] : outlineEdges(outlineSource);
+        const violations = [];
+        const inspected = Object.fromEntries(primitiveTypes.map(type => [type, 0]));
+        let minimum = Infinity;
+        for (const type of primitiveTypes) {
+            const items = await readers[type]();
+            for (const item of items) {
+                const primitiveType = item.getState_PrimitiveType();
+                if (primitiveType !== type) throw new Error(`铜图元类型不完整：${type}`);
+                const layer = item.getState_Layer?.() ?? null;
+                if (type !== 'Via' && !(type === 'Pad' && layer === 12) && !copperLayers.includes(layer)) continue;
+                const primitiveId = item.getState_PrimitiveId();
+                if (!primitiveId) throw new Error('铜图元缺少 ID。');
+                let geometry;
+                if (type === 'Line') geometry = lineGeometry(item);
+                else if (type === 'Pad') geometry = padGeometry(item);
+                else if (type === 'Pour') geometry = await pourGeometry(item);
+                else {
+                    const diameter = item.getState_Diameter();
+                    if (!Number.isFinite(diameter) || diameter <= 0) throw new Error('过孔外径无效。');
+                    geometry = {points: [dfmPoint(item.getState_X(), item.getState_Y())], radius: diameter / 2};
+                }
+                if (!geometry.points.length) continue;
+                inspected[type]++;
+                let measured = widthCheck ? geometry.width : Infinity;
+                let witness = geometry.points[0];
+                let nearestEdge = null;
+                for (const edge of edges) {
+                    const extent = copperExtent(geometry, edge);
+                    for (const point of geometry.points) {
+                        const distance = (point.x - edge.start.x) * edge.nx + (point.y - edge.start.y) * edge.ny - extent;
+                        if (distance < measured) {
+                            measured = distance;
+                            witness = point;
+                            nearestEdge = {start: edge.start, end: edge.end};
+                        }
+                    }
+                }
+                minimum = Math.min(minimum, measured);
+                const violates = measured < thresholdMil - toleranceMil ||
+                    (!widthCheck && (measured < 0 || (!allowEdgeContact && measured === 0)));
+                if (!violates) continue;
+                const reference = padReferences.get(primitiveId);
+                violations.push({
+                    primitiveType, primitiveId, ...(reference ? {reference} : {}), layer, net: item.getState_Net(),
+                    measuredMil: Number(measured.toFixed(6)), thresholdMil, position: location(witness, origin),
+                    ...(type === 'Line' ? {start: location(geometry.points[0], origin), end: location(geometry.points[1], origin)} : {}),
+                    ...(nearestEdge ? {nearestEdge} : {}),
+                });
+            }
+        }
+        violations.sort((a, b) => a.measuredMil - b.measuredMil || a.primitiveId.localeCompare(b.primitiveId));
+        return {passed: violations.length === 0, violations, thresholdMil, toleranceMil, inspected,
+            minimumMeasuredMil: Number.isFinite(minimum) ? Number(minimum.toFixed(6)) : null};
+    } catch (error) {
+        return {pending: 'dfmIncomplete', values: {detail: error.message || String(error)}};
+    }
+}
+
 const checkers = {
     component_region: regionCheck,
     component_orientation: orientationCheck,
     network_connectivity: networkCheck,
     drc_categories_clear: drcCheck,
     region_exclusion: exclusionCheck,
+    min_trace_width: dfmCheck,
+    copper_to_board_edge: dfmCheck,
 };
 
 let project = await eda.dmt_Project.getCurrentProjectInfo();
@@ -197,9 +372,15 @@ if (level.pcb.requireActive && (await eda.dmt_SelectControl.getCurrentDocumentIn
 const tab = await eda.dmt_EditorControl.openDocument(pcb.uuid);
 if (!tab || !(await eda.dmt_EditorControl.waitForDocumentReady(tab))) return pending('pcbNotReady');
 
-const outline = await eda.pcb_PrimitivePolyline.getAll(undefined, template.outline.layer);
-if (outline.length !== 1 ||
-    JSON.stringify(outline[0].getState_Polygon().getSource()) !== JSON.stringify(template.outline.source)) {
+let outlineSource;
+try {
+    const outline = await eda.pcb_PrimitivePolyline.getAll(undefined, template.outline.layer);
+    if (outline.length === 1) outlineSource = outline[0].getState_Polygon().getSource();
+} catch (error) {
+    if (!level.pending.dfmIncomplete) throw error;
+    return pending('dfmIncomplete', {detail: error.message || String(error)});
+}
+if (JSON.stringify(outlineSource) !== JSON.stringify(template.outline.source)) {
     return pending('outlineChanged');
 }
 const currentRules = await eda.pcb_Drc.getCurrentRuleConfiguration();
@@ -263,18 +444,32 @@ if (networkRules.length) {
 
 const checks = [];
 const openNetworks = [];
+const deducted = new Map();
 for (const rule of rules) {
     if (!Object.hasOwn(checkers, rule.type)) throw new Error(`不支持的评分规则类型：${rule.type}`);
-    const result = await checkers[rule.type](rule, {byRef, ratlines, padReferences, groups});
+    const result = await checkers[rule.type](rule, {byRef, ratlines, padReferences, groups, outlineSource});
     if (result.pending) return pending(result.pending, result.values);
     const evidence = Object.fromEntries(rule.evidence.map(name => [name, result[name]]));
+    let points = result.points ?? (result.passed ? rule.points : 0);
+    let deductionWaived = false;
+    if (!result.passed && rule.deductionGroup) {
+        const ids = result.violations.map(item => item.primitiveId);
+        const chargedIds = deducted.get(rule.deductionGroup) ?? new Set();
+        if (ids.length && ids.every(id => chargedIds.has(id))) {
+            points = rule.points;
+            deductionWaived = true;
+        }
+        for (const id of ids) chargedIds.add(id);
+        deducted.set(rule.deductionGroup, chargedIds);
+    }
     checks.push({
         id: rule.id,
         label: rule.label,
-        points: result.points ?? (result.passed ? rule.points : 0),
+        points,
         maximum: rule.points,
         passed: result.passed,
         ...evidence,
+        ...(deductionWaived ? {deductionWaived} : {}),
     });
     if (result.networks) {
         openNetworks.push(...result.networks.filter(item => !item.connected).map(item => item.net));

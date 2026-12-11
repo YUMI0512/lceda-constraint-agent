@@ -6,3 +6,4 @@
 *.ecfg -text
 outputs/level2-config-verification/** -text
 docs/keepout-evidence/** -text
+docs/dfm-evidence/** -text

@@ -30,3 +30,26 @@
 在区域上边界 `Y=350`，中心线正好压边的 `Y=350` 走线被返回。中心线在 `Y=355`、线宽 10 mil 时，只有铜边与区域相切，仍被返回。把查询上边界收至 `349.99`，相切数据消失，压线数据仍因铜宽被返回。探测中一条创建时为 `355.2` 的走线，重开后原始读数为 `355`。使用 **1 mil 向外扩张**，接触扩张边界算违规。验收边界板采用整数坐标。
 
 `dmt_SelectControl.getCurrentDocumentInfo()` 在 PCB 标签页返回 `documentType: 3` 和该 PCB 的 UUID。切换到原理图后，返回 `documentType: 1` 和原理图页 UUID。验证配置以当前图页 UUID 核对目标 PCB。
+
+## DFM：板框、铜图元和线宽
+
+在独立探测工程中用嘉立创 EDA 4.1.128 半离线模式保存、关闭并重开。原始结果见[创建时返回](dfm-evidence/probe-created.json)和[重开后返回](dfm-evidence/probe-reopened.json)。
+
+| 板框读取路径 | 本机结果 |
+| --- | --- |
+| `PCB_Document` | `getBoardOutline` 和 `getOutline` 均为 `undefined`，`zoomToBoardOutline` 只用于视口。用 `pcb_PrimitivePolyline.getAll(undefined, 11)` 可读到 `Polyline` 与 `getState_Polygon().getSource()`，实测路径为 `[0,0,"L",0,900,1400,900,1400,0,0,0]`。 |
+| CLI `doc` 命令族 | `doc api --class-name PCB_Document` 列出了文档接口而未提供板框几何读取入口。`doc format --class-name TPcbPoly` 给出 `layerId`、`path`、`width` 和 `polyType`。虽然工具还描述了 `TPcbBoard`，探测工程实际用 `POLY` 记录板框，`layerId=11`，`polyType="NORMAL"`，`path` 与运行时读取相同。 |
+| `getPrimitivesInRegion` 兜底 | 在贴近底边、跨底边和铺铜附近分别调用，均测到「单多边形验证不通过」。区域查询无法作为板框几何的可靠兜底，查不到可用轮廓时进入待复检。 |
+
+板框路径和铜图元位置使用数据坐标。实测 `getCanvasOrigin()` 仍为 `(200, 150)`，`convertCanvasOriginToDataOrigin(0, 0)` 返回 `(200, 150)`。板边距离以图纸上的板框**路径中心**作为成品外缘，板框绘制笔宽 10 mil 不计入铜间距。
+
+| 图元 | 本机可读取的几何 |
+| --- | --- |
+| 直线走线 `Line` | `pcb_PrimitiveLine.getAll()` 逐段返回 ID、网络、层、起终点和 `getState_LineWidth()`。同网络且端点相连的两段重开后仍为不同 ID、宽度 10 和 12 mil。逐段与阈值比较，保留违规段证据。 |
+| 焊盘 `Pad` | `pcb_PrimitivePad.getAll()` 在本机同时返回独立焊盘和封装焊盘。封装专用接口对同一 ID 的类型名为 `ComponentPad`，可关联位号与焊盘号。可取得 `getState_Pad()` 的形状/宽/高、旋转与中心。探测包含独立旋转矩形及实装圆形通孔焊盘。 |
+| 过孔 `Via` | `getState_X/Y()` 和 `getState_Diameter()` 给出中心与外径。探测外径 30 mil，按圆形外缘取距离。 |
+| 铺铜 `Pour` | `getState_ComplexPolygon().getSource()` 描述铺铜边框。重建后 `getCopperRegion()` 可返回实际 `Poured.pourFills[].path.complexPolygon`。实测边框从 `(970,100)` 起，填充边从约 `(974,104)` 起，原始填充坐标为 `(97.4,10.4)`，即填充路径要乘 10 转成 mil。 |
+
+一条中心线位于 `Y=30`、宽度为 10 mil 的走线，其铜边离 `Y=0` 板框恰为 25 mil。一条 `Y=5`、宽度为 10 mil 的走线与板框相切，本机 DRC 报 `Safe Spacing`，原始 `minDistance: 0`，原生 `clearance: 1.18…` mil。DFM 验证配置单独采用 10/25 mil 阈值和 0.01 mil 浮点容差。实测值等于阈值时通过，差值超过容差才算低于阈值。铜边接触或越出板框始终违规。
+
+CLI 文档原始输出已存档。见[命令行文档](https://prodocs.lceda.cn/cn/api/guide/cli.html)与[区域 API](https://prodocs.lceda.cn/en/api/reference/pro-api.pcb_document.getprimitivesinregion.html)。

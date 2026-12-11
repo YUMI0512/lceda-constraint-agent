@@ -99,12 +99,18 @@ def focus_for(score, level_config):
         network = next(item for item in row['networks'] if not item['connected'])
         return {'kind': kind, 'network': network['net'], 'expectedPads': network['endpoints'],
                 'ratlines': [{'from': line['from'], 'to': line['to']} for line in network['openConnections']]}
-    if kind == 'region_exclusion':
+    if kind in ('region_exclusion', 'min_trace_width', 'copper_to_board_edge'):
         item = row['violations'][0]
-        points = [item[key]['canvasMil'] for key in ('position', 'start', 'end') if key in item]
+        keys = ('position', 'start', 'end') if kind == 'region_exclusion' else (
+            ('start', 'end') if 'start' in item else ('position',)
+        )
+        points = [item[key]['canvasMil'] for key in keys if key in item]
         coordinates = ' → '.join(f"({point['x']:g}, {point['y']:g})" for point in points)
-        return {'kind': kind, 'reference': item.get('reference', item['primitiveId']),
-                'primitiveType': item['primitiveType'], 'coordinates': coordinates, 'region': row['region']}
+        focus = {'kind': kind, 'reference': item.get('reference', item['primitiveId']),
+                 'primitiveType': item['primitiveType'], 'coordinates': coordinates}
+        if kind == 'region_exclusion':
+            return {**focus, 'region': row['region']}
+        return {**focus, 'measuredMil': item['measuredMil'], 'thresholdMil': item['thresholdMil']}
     raise RuntimeError(f'不支持的助教提示类型：{kind}')
 
 

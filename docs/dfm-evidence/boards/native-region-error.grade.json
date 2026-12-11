@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"project":"dfm-api-probe","pcb":"PCB1","status":"pending","total":null,"maximum":100,"reason":"EDA 的禁布区查询未完成，请重新检查。单多边形验证不通过"},"logs":[],"durationMs":694}

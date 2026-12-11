@@ -1,0 +1,111 @@
+{
+  "id": "dfm-demo",
+  "title": "DFM 检查器验证",
+  "maximum": 100,
+  "passing": "all_rules",
+  "projects": [
+    {"name": "dfm-demo-correct", "path": "../../dfm-fixtures/dfm-demo-correct/dfm-demo-correct.eprj3"},
+    {"name": "dfm-demo-width", "path": "../../dfm-fixtures/dfm-demo-width/dfm-demo-width.eprj3"},
+    {"name": "dfm-demo-edge", "path": "../../dfm-fixtures/dfm-demo-edge/dfm-demo-edge.eprj3"},
+    {"name": "dfm-demo-compound", "path": "../../dfm-fixtures/dfm-demo-compound/dfm-demo-compound.eprj3"},
+    {"name": "dfm-demo-boundary", "path": "../../dfm-fixtures/dfm-demo-boundary/dfm-demo-boundary.eprj3"}
+  ],
+  "pcb": {"name": "PCB1", "count": 1, "requireActive": true},
+  "template": {
+    "outline": {"layer": 11, "source": [0, 0, "L", 0, 900, 1400, 900, 1400, 0, 0, 0]},
+    "drcProfile": {"name": "JLCPCB Capability(Two Layers Board)", "signature": "8dde077a"},
+    "components": {
+      "J1": {"part": "C157931", "footprint": "CONN-TH_S2B-XH-A-LF-SN", "pads": {"1": "VCC", "2": "GND"}},
+      "R1": {"part": "C17630", "footprint": "R0805", "pads": {"1": "VCC", "2": "LED_A"}},
+      "D1": {"part": "C2286", "footprint": "LED-SMD_L1.6-W0.8-R-RD", "pads": {"1": "LED_A", "2": "GND"}}
+    }
+  },
+  "pending": {
+    "wrongPcb": "请切换到 DFM 验证工程的 PCB1 图页后重新检查。",
+    "pcbNotReady": "PCB 图页未就绪。",
+    "outlineChanged": "板框与 DFM 验证工程不一致。",
+    "drcProfileChanged": "设计规则与 DFM 验证工程不一致。",
+    "componentCountChanged": "DFM 验证工程须保留模板中的器件。",
+    "componentChanged": "{ref} 的器件或封装与模板不一致。",
+    "pinsChanged": "{ref} 的焊盘与模板不一致。",
+    "padNetChanged": "{ref}.{number} 的预设网络已改变。",
+    "drcInterrupted": "EDA 的 DRC 未完成，请重新检查。{detail}",
+    "drcIncomplete": "EDA 的 DRC 分类结果不完整，请重新检查。",
+    "netlistChanged": "原理图与 PCB 的网表不一致。",
+    "regionIncomplete": "EDA 的禁布区查询未完成，请重新检查。{detail}",
+    "dfmIncomplete": "EDA 的 DFM 几何读取未完成，请重新检查。{detail}"
+  },
+  "edaChecks": {
+    "drcStates": ["passed", "failed"],
+    "netlistGroup": "Netlist Error",
+    "connectionGroup": "Connection Error"
+  },
+  "rules": [
+    {
+      "id": "trace-width",
+      "label": "最小线宽",
+      "type": "min_trace_width",
+      "points": 35,
+      "deductionGroup": "shared-trace",
+      "parameters": {"thresholdMil": 10, "toleranceMil": 0.01, "primitiveTypes": ["Line"], "copperLayers": [1, 2]},
+      "evidence": ["thresholdMil", "toleranceMil", "minimumMeasuredMil", "inspected", "violations"],
+      "hint": {"kind": "min_trace_width", "priority": 10}
+    },
+    {
+      "id": "board-edge",
+      "label": "铜到板边间距",
+      "type": "copper_to_board_edge",
+      "points": 45,
+      "parameters": {"thresholdMil": 25, "toleranceMil": 0.01, "primitiveTypes": ["Line", "Pad", "Via", "Pour"],
+        "copperLayers": [1, 2], "allowEdgeContact": false},
+      "evidence": ["thresholdMil", "toleranceMil", "minimumMeasuredMil", "inspected", "violations"],
+      "hint": {"kind": "copper_to_board_edge", "priority": 20}
+    },
+    {
+      "id": "reserved-area",
+      "label": "走线避开保留区",
+      "type": "region_exclusion",
+      "target": "DFM_KEEP_OUT_A",
+      "points": 20,
+      "deductionGroup": "shared-trace",
+      "parameters": {
+        "canvasRectMil": {"minX": 330, "maxX": 450, "minY": 1, "maxY": 18},
+        "authoredOriginMil": {"x": 200, "y": 150},
+        "primitiveTypes": ["Line"],
+        "copperLayers": [1, 2],
+        "toleranceMil": 1
+      },
+      "evidence": ["region", "violations"],
+      "hint": {"kind": "region_exclusion", "priority": 30}
+    }
+  ],
+  "tutor": {
+    "role": "你是嘉立创 EDA DFM 检查器验证的中文助教。",
+    "templates": {
+      "min_trace_width": {
+        "verbatim": true,
+        "look": "在 PCB 上查看 {primitiveType} {reference}，画布坐标为 {coordinates} mil。",
+        "why": "这段走线实测宽 {measuredMil:g} mil，规则阈值为 {thresholdMil:g} mil。",
+        "how": "将这段走线加宽到至少 {thresholdMil:g} mil，保存后重新检查。"
+      },
+      "copper_to_board_edge": {
+        "verbatim": true,
+        "look": "在 PCB 上查看 {primitiveType} {reference}，画布坐标为 {coordinates} mil。",
+        "why": "铜外缘到板边的实测间距为 {measuredMil:g} mil，规则阈值为 {thresholdMil:g} mil。",
+        "how": "把铜外缘移离板边，留足 {thresholdMil:g} mil，保存后重新检查。"
+      },
+      "region_exclusion": {
+        "verbatim": true,
+        "look": "查看 {primitiveType} {reference}，画布坐标为 {coordinates} mil。",
+        "why": "这段走线触及保留区 {region[id]}。",
+        "how": "将走线移出保留区和容差带，保存后重新检查。"
+      },
+      "passed": {
+        "verbatim": true,
+        "look": "DFM 验证检查已通过。",
+        "why": "本次测得的线宽、板边间距和走线位置都符合配置。",
+        "how": "可以提交本次验证。"
+      }
+    }
+  }
+}
