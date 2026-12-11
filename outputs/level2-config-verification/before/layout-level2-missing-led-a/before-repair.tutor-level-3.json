@@ -1,0 +1,46 @@
+{
+  "project": "level2-tutor-test-led-a",
+  "status": "failed",
+  "score": 90,
+  "maximum": 100,
+  "focus": {
+    "kind": "network",
+    "network": "LED_A",
+    "expectedPads": [
+      "R1.2",
+      "D1.1"
+    ],
+    "ratlines": [
+      {
+        "from": "R1.2",
+        "to": "D1.1"
+      }
+    ]
+  },
+  "provider": "Codex CLI",
+  "model": "gpt-6.2-sol",
+  "modelUsage": {
+    "input_tokens": 18100,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 122,
+    "reasoning_output_tokens": 0
+  },
+  "hints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "在 PCB 上看 LED_A 网络中 R1.2 和 D1.1 之间的飞线。"
+    },
+    {
+      "level": 2,
+      "label": "为什么",
+      "text": "题目要求用铜走线连通这两个焊盘，当前检查仍显示它们之间有飞线，说明连接尚未完成。"
+    },
+    {
+      "level": 3,
+      "label": "怎么改",
+      "text": "用 PCB 布线工具从 R1.2 拉一条铜走线到 D1.1，并确认走线接到两个焊盘。重新检查，确认 LED_A 的这条飞线消失。"
+    }
+  ]
+}

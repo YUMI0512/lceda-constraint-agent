@@ -1,0 +1,39 @@
+{
+  "project": "level2-tutor-test-j1",
+  "status": "failed",
+  "score": 80,
+  "maximum": 100,
+  "focus": {
+    "kind": "orientation",
+    "reference": "J1",
+    "actualDegrees": 270,
+    "requiredDegrees": 90,
+    "requiredOpening": "朝板框左边"
+  },
+  "provider": "Codex CLI",
+  "model": "gpt-6.2-sol",
+  "modelUsage": {
+    "input_tokens": 18057,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 157,
+    "reasoning_output_tokens": 0
+  },
+  "hints": [
+    {
+      "level": 1,
+      "label": "看哪里",
+      "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+    },
+    {
+      "level": 2,
+      "label": "为什么",
+      "text": "最新检查显示 J1 当前为 270°，题目要求 90°、开口朝板框左边。插头从外壳左侧靠近 PCB，插口朝内或朝右都无法与外壳开孔对齐。"
+    },
+    {
+      "level": 3,
+      "label": "怎么改",
+      "text": "在 PCB 编辑器中选中 J1，将它旋转到 90°，确认开口朝向左侧板边。留意旋转后是否有飞线重新出现，如有就按飞线补齐布线，再运行关卡检查。"
+    }
+  ]
+}

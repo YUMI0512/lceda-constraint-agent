@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"drc":{"state":"passed","totalCount":0,"failedItems":0,"violations":[],"checkedAt":1796909529915},"ratlines":{"items":[],"hasMore":false,"total":0},"pads":{"D1":{"1":[1095.5,530],"2":[1154.5,530]},"J1":{"1":[350,500],"2":[350,400]},"R1":{"1":[860.6,515],"2":[939.4,515]}}},"logs":[],"durationMs":1803}

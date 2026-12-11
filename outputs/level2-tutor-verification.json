@@ -1,0 +1,210 @@
+{
+  "edaVersion": "4.1.128",
+  "modelBackend": "Codex CLI",
+  "originalTrainingFilesUnchanged": true,
+  "passed": true,
+  "cases": [
+    {
+      "case": "level2-tutor-test-j1",
+      "sameEdaSession": true,
+      "repair": "将 J1 转为 90° 并恢复布线",
+      "before": {
+        "project": "level2-tutor-test-j1",
+        "status": "failed",
+        "score": 80,
+        "maximum": 100,
+        "focus": {
+          "kind": "orientation",
+          "reference": "J1",
+          "actualDegrees": 270,
+          "requiredDegrees": 90,
+          "requiredOpening": "朝板框左边"
+        },
+        "provider": "Codex CLI",
+        "model": "gpt-6.2-sol",
+        "modelUsage": {
+          "input_tokens": 18085,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 159,
+          "reasoning_output_tokens": 0
+        },
+        "hints": [
+          {
+            "level": 1,
+            "label": "看哪里",
+            "text": "在 PCB 上找到 J1，看看插口朝向哪一侧板边。"
+          },
+          {
+            "level": 2,
+            "label": "为什么",
+            "text": "本次检查显示 J1 的角度为 270°，题目要求 90°，开口朝板框左边。插头从外壳左侧靠近 PCB，插口朝内或朝右都无法对准外壳开孔。"
+          },
+          {
+            "level": 3,
+            "label": "怎么改",
+            "text": "在 PCB 编辑器中选中 J1，将旋转角度设为 90°，确认开口朝向左侧板边。留意旋转后是否有飞线重新出现，如有就补齐对应连线，再运行关卡检查。"
+          }
+        ]
+      },
+      "after": {
+        "project": "level2-tutor-test-j1",
+        "status": "passed",
+        "score": 100,
+        "maximum": 100,
+        "focus": {
+          "kind": "passed",
+          "checksPassed": 5,
+          "total": 100
+        },
+        "provider": "Codex CLI",
+        "model": "gpt-6.2-sol",
+        "modelUsage": {
+          "input_tokens": 18066,
+          "cached_input_tokens": 16768,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 60,
+          "reasoning_output_tokens": 0
+        },
+        "hints": [
+          {
+            "level": 1,
+            "label": "看哪里",
+            "text": "当前五项检查全部通过，总分 100 分。"
+          },
+          {
+            "level": 2,
+            "label": "为什么",
+            "text": "最新一次检查确认，PCB 满足本关全部五项要求。"
+          },
+          {
+            "level": 3,
+            "label": "怎么改",
+            "text": "可以提交本关。"
+          }
+        ]
+      },
+      "afterDrcViolations": 0,
+      "afterRatlines": 0
+    },
+    {
+      "case": "level2-tutor-test-led-a",
+      "sameEdaSession": true,
+      "repair": "补接 R1.2 与 D1.1 之间的 LED_A",
+      "before": {
+        "project": "level2-tutor-test-led-a",
+        "status": "failed",
+        "score": 90,
+        "maximum": 100,
+        "focus": {
+          "kind": "network",
+          "network": "LED_A",
+          "expectedPads": [
+            "R1.2",
+            "D1.1"
+          ],
+          "ratlines": [
+            {
+              "from": "R1.2",
+              "to": "D1.1"
+            }
+          ]
+        },
+        "provider": "Codex CLI",
+        "model": "gpt-6.2-sol",
+        "modelUsage": {
+          "input_tokens": 18096,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 122,
+          "reasoning_output_tokens": 0
+        },
+        "hints": [
+          {
+            "level": 1,
+            "label": "看哪里",
+            "text": "在 PCB 上找到 LED_A 网络，看看 R1.2 和 D1.1 之间的飞线。"
+          },
+          {
+            "level": 2,
+            "label": "为什么",
+            "text": "题目要求用铜线连通这两个焊盘，最新检查中的飞线表明这段连接尚未完成。"
+          },
+          {
+            "level": 3,
+            "label": "怎么改",
+            "text": "用布线工具从 R1.2 拉一段铜线接到 D1.1。重新运行关卡检查，确认这条飞线消失，且 LED_A 通过检查。"
+          }
+        ]
+      },
+      "after": {
+        "project": "level2-tutor-test-led-a",
+        "status": "passed",
+        "score": 100,
+        "maximum": 100,
+        "focus": {
+          "kind": "passed",
+          "checksPassed": 5,
+          "total": 100
+        },
+        "provider": "Codex CLI",
+        "model": "gpt-6.2-sol",
+        "modelUsage": {
+          "input_tokens": 18068,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 53,
+          "reasoning_output_tokens": 0
+        },
+        "hints": [
+          {
+            "level": 1,
+            "label": "看哪里",
+            "text": "第 2 关的五项检查均已通过。"
+          },
+          {
+            "level": 2,
+            "label": "为什么",
+            "text": "这是最新一次检查的结果。"
+          },
+          {
+            "level": 3,
+            "label": "怎么改",
+            "text": "可以提交本关。"
+          }
+        ]
+      },
+      "afterDrcViolations": 0,
+      "afterRatlines": 0
+    }
+  ],
+  "levelOneProjectMode": {
+    "project": "layout-level2-j1-reversed",
+    "status": "failed",
+    "score": 80,
+    "maximum": 100,
+    "focus": {
+      "kind": "orientation",
+      "reference": "J1",
+      "actualDegrees": 270,
+      "requiredDegrees": 90,
+      "requiredOpening": "朝板框左边"
+    },
+    "provider": "Codex CLI",
+    "model": "gpt-6.2-sol",
+    "modelUsage": {
+      "input_tokens": 18085,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 146,
+      "reasoning_output_tokens": 0
+    },
+    "hints": [
+      {
+        "level": 1,
+        "label": "看哪里",
+        "text": "在 PCB 上找到 J1，观察插口朝向哪一侧。"
+      }
+    ]
+  }
+}

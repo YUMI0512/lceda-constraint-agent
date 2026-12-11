@@ -1,0 +1,545 @@
+{
+  "scoreComparisonScope": "Complete EDA value; durationMs and CLI logs are stored in original envelopes.",
+  "hintComparisonScope": "Independent live original-board requests for --level 1 and --level 3; modelUsage is telemetry.",
+  "grades": {
+    "layout-level2-correct/original.grade.json": {
+      "exactValueMatch": true,
+      "differences": [],
+      "before": {
+        "status": "passed",
+        "total": 100,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 20,
+          "d1-position": 15,
+          "network-connectivity": 30,
+          "drc": 20
+        },
+        "failedChecks": [],
+        "openNetworks": []
+      },
+      "after": {
+        "status": "passed",
+        "total": 100,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 20,
+          "d1-position": 15,
+          "network-connectivity": 30,
+          "drc": 20
+        },
+        "failedChecks": [],
+        "openNetworks": []
+      }
+    },
+    "layout-level2-j1-reversed/after-repair.grade.json": {
+      "exactValueMatch": true,
+      "differences": [],
+      "before": {
+        "status": "passed",
+        "total": 100,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 20,
+          "d1-position": 15,
+          "network-connectivity": 30,
+          "drc": 20
+        },
+        "failedChecks": [],
+        "openNetworks": []
+      },
+      "after": {
+        "status": "passed",
+        "total": 100,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 20,
+          "d1-position": 15,
+          "network-connectivity": 30,
+          "drc": 20
+        },
+        "failedChecks": [],
+        "openNetworks": []
+      }
+    },
+    "layout-level2-j1-reversed/before-repair.grade.json": {
+      "exactValueMatch": true,
+      "differences": [],
+      "before": {
+        "status": "failed",
+        "total": 80,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 0,
+          "d1-position": 15,
+          "network-connectivity": 30,
+          "drc": 20
+        },
+        "failedChecks": [
+          "j1-orientation"
+        ],
+        "openNetworks": []
+      },
+      "after": {
+        "status": "failed",
+        "total": 80,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 0,
+          "d1-position": 15,
+          "network-connectivity": 30,
+          "drc": 20
+        },
+        "failedChecks": [
+          "j1-orientation"
+        ],
+        "openNetworks": []
+      }
+    },
+    "layout-level2-j1-reversed/original.grade.json": {
+      "exactValueMatch": true,
+      "differences": [],
+      "before": {
+        "status": "failed",
+        "total": 80,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 0,
+          "d1-position": 15,
+          "network-connectivity": 30,
+          "drc": 20
+        },
+        "failedChecks": [
+          "j1-orientation"
+        ],
+        "openNetworks": []
+      },
+      "after": {
+        "status": "failed",
+        "total": 80,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 0,
+          "d1-position": 15,
+          "network-connectivity": 30,
+          "drc": 20
+        },
+        "failedChecks": [
+          "j1-orientation"
+        ],
+        "openNetworks": []
+      }
+    },
+    "layout-level2-missing-led-a/after-repair.grade.json": {
+      "exactValueMatch": true,
+      "differences": [],
+      "before": {
+        "status": "passed",
+        "total": 100,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 20,
+          "d1-position": 15,
+          "network-connectivity": 30,
+          "drc": 20
+        },
+        "failedChecks": [],
+        "openNetworks": []
+      },
+      "after": {
+        "status": "passed",
+        "total": 100,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 20,
+          "d1-position": 15,
+          "network-connectivity": 30,
+          "drc": 20
+        },
+        "failedChecks": [],
+        "openNetworks": []
+      }
+    },
+    "layout-level2-missing-led-a/before-repair.grade.json": {
+      "exactValueMatch": true,
+      "differences": [],
+      "before": {
+        "status": "failed",
+        "total": 90,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 20,
+          "d1-position": 15,
+          "network-connectivity": 20,
+          "drc": 20
+        },
+        "failedChecks": [
+          "network-connectivity"
+        ],
+        "openNetworks": [
+          "LED_A"
+        ]
+      },
+      "after": {
+        "status": "failed",
+        "total": 90,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 20,
+          "d1-position": 15,
+          "network-connectivity": 20,
+          "drc": 20
+        },
+        "failedChecks": [
+          "network-connectivity"
+        ],
+        "openNetworks": [
+          "LED_A"
+        ]
+      }
+    },
+    "layout-level2-missing-led-a/original.grade.json": {
+      "exactValueMatch": true,
+      "differences": [],
+      "before": {
+        "status": "failed",
+        "total": 90,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 20,
+          "d1-position": 15,
+          "network-connectivity": 20,
+          "drc": 20
+        },
+        "failedChecks": [
+          "network-connectivity"
+        ],
+        "openNetworks": [
+          "LED_A"
+        ]
+      },
+      "after": {
+        "status": "failed",
+        "total": 90,
+        "maximum": 100,
+        "points": {
+          "j1-position": 15,
+          "j1-orientation": 20,
+          "d1-position": 15,
+          "network-connectivity": 20,
+          "drc": 20
+        },
+        "failedChecks": [
+          "network-connectivity"
+        ],
+        "openNetworks": [
+          "LED_A"
+        ]
+      }
+    }
+  },
+  "originalHints": {
+    "layout-level2-j1-reversed/original.tutor-level-1.json": {
+      "exactMatchExceptModelUsage": true,
+      "differences": [],
+      "beforeHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+        }
+      ],
+      "afterHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+        }
+      ]
+    },
+    "layout-level2-j1-reversed/original.tutor-level-3.json": {
+      "exactMatchExceptModelUsage": true,
+      "differences": [],
+      "beforeHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "最新检查显示 J1 当前为 270°，题目要求 90°、开口朝板框左边。插头从外壳左侧靠近 PCB，插口朝内或朝右都无法与外壳开孔对齐。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "在 PCB 编辑器中选中 J1，将它旋转到 90°，确认开口朝向左侧板边。留意旋转后是否有飞线重新出现，如有就按飞线补齐布线，再运行关卡检查。"
+        }
+      ],
+      "afterHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "最新检查显示 J1 当前为 270°，题目要求 90°、开口朝板框左边。插头从外壳左侧靠近 PCB，插口朝内或朝右都无法与外壳开孔对齐。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "在 PCB 编辑器中选中 J1，将它旋转到 90°，确认开口朝向左侧板边。留意旋转后是否有飞线重新出现，如有就按飞线补齐布线，再运行关卡检查。"
+        }
+      ]
+    },
+    "layout-level2-missing-led-a/original.tutor-level-1.json": {
+      "exactMatchExceptModelUsage": true,
+      "differences": [],
+      "beforeHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 LED_A 网络，看看 R1.2 和 D1.1 之间的飞线。"
+        }
+      ],
+      "afterHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 LED_A 网络，看看 R1.2 和 D1.1 之间的飞线。"
+        }
+      ]
+    },
+    "layout-level2-missing-led-a/original.tutor-level-3.json": {
+      "exactMatchExceptModelUsage": true,
+      "differences": [],
+      "beforeHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上查看 LED_A 网络，找到 R1.2 和 D1.1 之间的飞线。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "检查仍显示这条飞线，说明 LED_A 还未实现题目要求的两焊盘铜线连接。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "用布线工具沿 LED_A 的飞线从 R1.2 布线到 D1.1，确保走线接到两个焊盘。重新运行关卡检查，确认这条飞线消失且 LED_A 项通过。"
+        }
+      ],
+      "afterHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上查看 LED_A 网络，找到 R1.2 和 D1.1 之间的飞线。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "检查仍显示这条飞线，说明 LED_A 还未实现题目要求的两焊盘铜线连接。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "用布线工具沿 LED_A 的飞线从 R1.2 布线到 D1.1，确保走线接到两个焊盘。重新运行关卡检查，确认这条飞线消失且 LED_A 项通过。"
+        }
+      ]
+    }
+  },
+  "inSessionRepairs": {
+    "layout-level2-j1-reversed": {
+      "before": {
+        "sessionId": "86b3bd59-99f1-42e4-8e06-5638b74455cd",
+        "savedPcbChanged": true,
+        "beforeScore": 80,
+        "afterScore": 100
+      },
+      "after": {
+        "sessionId": "ddc219c6-03bf-4d35-8d9d-412c87273ca0",
+        "savedPcbChanged": true,
+        "beforeScore": 80,
+        "afterScore": 100
+      },
+      "baselineFailedHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧板边。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "检查显示 J1 当前为 270°，题目要求 90°。插头从外壳左侧靠近 PCB，J1 的开口需要朝向左侧板边，才能对准外壳开孔。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "在 PCB 编辑器中选中 J1 并旋转，使开口朝向左侧板边。留意旋转后是否重新出现飞线，如有就补齐对应连线，再运行关卡检查，确认 J1 朝向通过。"
+        }
+      ],
+      "refactoredFailedHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上找到 J1，看看它的插口朝向哪一侧。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "最新检查显示 J1 当前为 270°，题目要求 90°、开口朝板框左边。插头从外壳左侧靠近 PCB，插口朝内或朝右都无法与外壳开孔对齐。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "在 PCB 编辑器中选中 J1，将它旋转到 90°，确认开口朝向左侧板边。留意旋转后是否有飞线重新出现，如有就按飞线补齐布线，再运行关卡检查。"
+        }
+      ],
+      "baselinePassedHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "当前五项检查全部通过。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "最新检查确认五项均符合第 2 关要求，总分为 100 分。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "可以提交本关。"
+        }
+      ],
+      "refactoredPassedHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "当前五项检查全部通过。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "最新检查确认五项均符合第 2 关要求，总分为 100 分。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "可以提交本关。"
+        }
+      ],
+      "passedHintConfirmed": true
+    },
+    "layout-level2-missing-led-a": {
+      "before": {
+        "sessionId": "aa106ab1-dc48-4210-853e-9c27ff8dd61d",
+        "savedPcbChanged": true,
+        "beforeScore": 90,
+        "afterScore": 100
+      },
+      "after": {
+        "sessionId": "fdbcc81b-f550-49dd-ba91-a1183cca0570",
+        "savedPcbChanged": true,
+        "beforeScore": 90,
+        "afterScore": 100
+      },
+      "baselineFailedHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上看 LED_A 网络中 R1.2 和 D1.1 之间的飞线。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "题目要求用铜走线连通这两个焊盘，当前检查仍显示它们之间有飞线，说明连接尚未完成。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "用 PCB 布线工具从 R1.2 拉一条铜走线到 D1.1，并确认走线接到两个焊盘。重新检查，确认 LED_A 的这条飞线消失。"
+        }
+      ],
+      "refactoredFailedHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "在 PCB 上查看 LED_A 网络，找到 R1.2 和 D1.1 之间的飞线。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "检查仍显示这条飞线，说明 LED_A 还未实现题目要求的两焊盘铜线连接。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "用布线工具沿 LED_A 的飞线从 R1.2 布线到 D1.1，确保走线接到两个焊盘。重新运行关卡检查，确认这条飞线消失且 LED_A 项通过。"
+        }
+      ],
+      "baselinePassedHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "当前五项检查均已通过。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "最新检查确认本关的五项要求均已满足。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "现在可以提交本关。"
+        }
+      ],
+      "refactoredPassedHints": [
+        {
+          "level": 1,
+          "label": "看哪里",
+          "text": "当前五项检查全部通过。"
+        },
+        {
+          "level": 2,
+          "label": "为什么",
+          "text": "最新检查确认五项均符合第 2 关要求，总分为 100 分。"
+        },
+        {
+          "level": 3,
+          "label": "怎么改",
+          "text": "可以提交本关。"
+        }
+      ],
+      "passedHintConfirmed": true
+    }
+  },
+  "configPresetResultKeys": [],
+  "changedTrackedFilesDuringCliComparison": [
+    "pcb-layout-level2-web\\server.py"
+  ],
+  "changedTrackedFilesAtDelivery": [
+    "pcb-layout-level2-web/server.py",
+    "pcb-layout-level2-web/static/app.js",
+    "pcb-layout-level2-web/static/index.html"
+  ]
+}

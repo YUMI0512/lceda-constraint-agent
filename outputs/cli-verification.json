@@ -1,0 +1,147 @@
+{
+  "clientVersion": "4.1.128",
+  "runMode": "HALF_OFFLINE",
+  "verification": "Each read followed a new CLI open of the delivered project and was followed by session close.",
+  "rotationDifferenceDegrees": 180,
+  "passed": true,
+  "reads": [
+    {
+      "reopenRound": 1,
+      "project": "layout-level2-correct",
+      "pcb": "PCB1",
+      "reference": "J1",
+      "rotationDegreesRaw": 90,
+      "rotationDegrees": 90,
+      "anchor": {
+        "x": 350,
+        "y": 450
+      },
+      "networks": [
+        "GND",
+        "LED_A",
+        "VCC"
+      ],
+      "remainingRatlines": 0,
+      "drc": {
+        "state": "passed",
+        "violations": 0,
+        "failedItems": 0
+      }
+    },
+    {
+      "reopenRound": 1,
+      "project": "layout-level2-j1-reversed",
+      "pcb": "PCB1",
+      "reference": "J1",
+      "rotationDegreesRaw": -90.00000000000001,
+      "rotationDegrees": 270,
+      "anchor": {
+        "x": 350,
+        "y": 450
+      },
+      "networks": [
+        "GND",
+        "LED_A",
+        "VCC"
+      ],
+      "remainingRatlines": 0,
+      "drc": {
+        "state": "passed",
+        "violations": 0,
+        "failedItems": 0
+      }
+    },
+    {
+      "reopenRound": 2,
+      "project": "layout-level2-correct",
+      "pcb": "PCB1",
+      "reference": "J1",
+      "rotationDegreesRaw": 90,
+      "rotationDegrees": 90,
+      "anchor": {
+        "x": 350,
+        "y": 450
+      },
+      "networks": [
+        "GND",
+        "LED_A",
+        "VCC"
+      ],
+      "remainingRatlines": 0,
+      "drc": {
+        "state": "passed",
+        "violations": 0,
+        "failedItems": 0
+      }
+    },
+    {
+      "reopenRound": 2,
+      "project": "layout-level2-j1-reversed",
+      "pcb": "PCB1",
+      "reference": "J1",
+      "rotationDegreesRaw": -90.00000000000001,
+      "rotationDegrees": 270,
+      "anchor": {
+        "x": 350,
+        "y": 450
+      },
+      "networks": [
+        "GND",
+        "LED_A",
+        "VCC"
+      ],
+      "remainingRatlines": 0,
+      "drc": {
+        "state": "passed",
+        "violations": 0,
+        "failedItems": 0
+      }
+    },
+    {
+      "reopenRound": 3,
+      "project": "layout-level2-correct",
+      "pcb": "PCB1",
+      "reference": "J1",
+      "rotationDegreesRaw": 90,
+      "rotationDegrees": 90,
+      "anchor": {
+        "x": 350,
+        "y": 450
+      },
+      "networks": [
+        "GND",
+        "LED_A",
+        "VCC"
+      ],
+      "remainingRatlines": 0,
+      "drc": {
+        "state": "passed",
+        "violations": 0,
+        "failedItems": 0
+      }
+    },
+    {
+      "reopenRound": 3,
+      "project": "layout-level2-j1-reversed",
+      "pcb": "PCB1",
+      "reference": "J1",
+      "rotationDegreesRaw": -90.00000000000001,
+      "rotationDegrees": 270,
+      "anchor": {
+        "x": 350,
+        "y": 450
+      },
+      "networks": [
+        "GND",
+        "LED_A",
+        "VCC"
+      ],
+      "remainingRatlines": 0,
+      "drc": {
+        "state": "passed",
+        "violations": 0,
+        "failedItems": 0
+      }
+    }
+  ]
+}
